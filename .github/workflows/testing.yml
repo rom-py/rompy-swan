@@ -21,8 +21,6 @@ jobs:
       name: Install dependencies
       run: |
         python -m pip install --upgrade pip build
-        # rompy-swan requires core.responses, which is not in the released rompy package yet.
-        pip install git+https://github.com/oceanum/rompy.git@cf80d0d03dddf032bc27282a1f8a1607d69b4184
         pip install .[dev]
     -
       name: Run tests
