@@ -579,7 +579,7 @@ class RestartEvidence(BaseModel):
     """Caller-supplied identity and compatibility claims for a preceding restart."""
 
     identity: str = Field(min_length=1)
-    sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{64}$")
     previous_end: datetime
     grid_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
     spectrum_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
@@ -634,8 +634,9 @@ class HOTSINGLE(BaseSubComponent):
     evidence: RestartEvidence | None = Field(
         default=None,
         description=(
-            "Caller-supplied preceding-cycle identity, digest, end time and "
-            "compatibility fingerprints; not authenticated provenance."
+            "Caller-supplied preceding-cycle artifact identity, end time and "
+            "compatibility fingerprints; an optional SHA-256 is checked when supplied. "
+            "These claims are not authenticated provenance."
         ),
     )
     source: DataBlob | None = Field(
@@ -671,7 +672,22 @@ class HOTSINGLE(BaseSubComponent):
             raise FileExistsError(
                 f"restart staging destination already exists: {destination}"
             )
-        if period.start != self.evidence.previous_end:
+        source_identity = str(self.source.source)
+        if source_identity != self.evidence.identity:
+            raise ValueError("restart source identity does not match expected artifact")
+        previous_end = self.evidence.previous_end
+        if previous_end.tzinfo is None or previous_end.utcoffset() is None:
+            raise ValueError("restart previous_end must be timezone-aware UTC")
+        if previous_end.utcoffset().total_seconds() != 0:
+            raise ValueError("restart previous_end must be UTC")
+        current_start = period.start
+        if (
+            current_start.tzinfo is None
+            or current_start.utcoffset() is None
+            or current_start.utcoffset().total_seconds() != 0
+        ):
+            raise ValueError("current simulation start must be timezone-aware UTC")
+        if current_start != previous_end:
             raise ValueError("restart previous_end must equal current simulation start")
         for name, value in (
             ("grid_sha256", config.cgrid.grid),
@@ -692,9 +708,10 @@ class HOTSINGLE(BaseSubComponent):
         with tempfile.TemporaryDirectory(dir=stage) as temporary:
             self.source.get(temporary, name="restart")
             staged = Path(temporary) / "restart"
-            digest = hashlib.sha256(staged.read_bytes()).hexdigest()
-            if digest != self.evidence.sha256.lower():
-                raise ValueError("restart bytes do not match supplied SHA-256")
+            if self.evidence.sha256 is not None:
+                digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+                if digest != self.evidence.sha256.lower():
+                    raise ValueError("restart bytes do not match supplied SHA-256")
             os.link(staged, destination)
 
     def cmd(self) -> str:
