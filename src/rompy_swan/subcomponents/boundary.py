@@ -5,11 +5,18 @@ This module contains subcomponents for defining boundary conditions in SWAN,
 including boundary segments, spectral parameters, and initial conditions.
 """
 
-from typing import Annotated, Literal, Optional, Union
+import hashlib
+import json
+import os
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated, Literal, Union
 
-from pydantic import Field, model_validator
-
+from pydantic import BaseModel, Field, model_validator
+from rompy.core.data import DataBlob
 from rompy.logging import get_logger
+
 from rompy_swan.subcomponents.base import IJ, XY, BaseSubComponent
 
 logger = get_logger(__name__)
@@ -196,7 +203,7 @@ class PAR(BaseSubComponent):
         ge=-360.0,
         le=360.0,
     )
-    dd: Optional[float] = Field(
+    dd: float | None = Field(
         default=None,
         description=(
             "Coefficient of directional spreading; a `cos^m(θ)` distribution is "
@@ -388,7 +395,7 @@ class CONSTANTFILE(BaseSubComponent):
         description="Name of the file containing the boundary condition.",
         max_length=36,
     )
-    seq: Optional[int] = Field(
+    seq: int | None = Field(
         default=None,
         description=(
             "sequence number of geographic location in the file (see Appendix D); "
@@ -464,7 +471,7 @@ class VARIABLEFILE(BaseSubComponent):
     fname: list[Annotated[str, Field(max_length=36)]] = Field(
         description="Names of the files containing the boundary condition",
     )
-    seq: Optional[list[Annotated[int, Field(ge=1)]]] = Field(
+    seq: list[Annotated[int, Field(ge=1)]] | None = Field(
         default=None,
         description=(
             "sequence number of geographic location in the file (see Appendix D); "
@@ -568,6 +575,17 @@ class ZERO(BaseSubComponent):
     )
 
 
+class RestartEvidence(BaseModel):
+    """Caller-supplied identity and compatibility claims for a preceding restart."""
+
+    identity: str = Field(min_length=1)
+    sha256: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{64}$")
+    previous_end: datetime
+    grid_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    spectrum_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    physics_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+
+
 class HOTSINGLE(BaseSubComponent):
     """Hotstart single initial conditions.
 
@@ -613,6 +631,88 @@ class HOTSINGLE(BaseSubComponent):
             "FREE: free format, UNFORMATTED: binary format"
         ),
     )
+    evidence: RestartEvidence | None = Field(
+        default=None,
+        description=(
+            "Caller-supplied preceding-cycle artifact identity, end time and "
+            "compatibility fingerprints; an optional SHA-256 is checked when supplied. "
+            "These claims are not authenticated provenance."
+        ),
+    )
+    source: DataBlob | None = Field(
+        default=None,
+        description=(
+            "Optional source staged as fname before rendering. SWAN INPUT always "
+            "refers to the local fname."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def source_requires_evidence(self) -> "HOTSINGLE":
+        if self.source is not None and self.evidence is None:
+            raise ValueError("source-configured HOTSINGLE requires restart evidence")
+        return self
+
+    def stage_source(self, staging_dir: str, config=None, period=None) -> None:
+        """Verify caller-supplied restart claims and stage bytes without replacement."""
+        if self.source is None:
+            return
+        if self.evidence is None:
+            raise ValueError("source-configured HOTSINGLE requires restart evidence")
+        safe_name = Path(self.fname)
+        if (
+            safe_name.name != self.fname
+            or "\\" in self.fname
+            or self.fname in {"", ".", ".."}
+        ):
+            raise ValueError("HOTSINGLE fname must be a local filename")
+        stage = Path(staging_dir).resolve(strict=True)
+        destination = stage / self.fname
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError(
+                f"restart staging destination already exists: {destination}"
+            )
+        source_identity = str(self.source.source)
+        if source_identity != self.evidence.identity:
+            raise ValueError("restart source identity does not match expected artifact")
+        previous_end = self.evidence.previous_end
+        if previous_end.tzinfo is None or previous_end.utcoffset() is None:
+            raise ValueError("restart previous_end must be timezone-aware UTC")
+        if previous_end.utcoffset().total_seconds() != 0:
+            raise ValueError("restart previous_end must be UTC")
+        current_start = period.start
+        if (
+            current_start.tzinfo is None
+            or current_start.utcoffset() is None
+            or current_start.utcoffset().total_seconds() != 0
+        ):
+            raise ValueError("current simulation start must be timezone-aware UTC")
+        if current_start != previous_end:
+            raise ValueError("restart previous_end must equal current simulation start")
+        for name, value in (
+            ("grid_sha256", config.cgrid.grid),
+            ("spectrum_sha256", config.cgrid.spectrum),
+            ("physics_sha256", config.physics),
+        ):
+            actual = hashlib.sha256(
+                json.dumps(
+                    value.model_dump(mode="json") if value is not None else None,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode()
+            ).hexdigest()
+            if actual != getattr(self.evidence, name).lower():
+                raise ValueError(
+                    f"restart {name} does not match current SWAN configuration"
+                )
+        with tempfile.TemporaryDirectory(dir=stage) as temporary:
+            self.source.get(temporary, name="restart")
+            staged = Path(temporary) / "restart"
+            if self.evidence.sha256 is not None:
+                digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+                if digest != self.evidence.sha256.lower():
+                    raise ValueError("restart bytes do not match supplied SHA-256")
+            os.link(staged, destination)
 
     def cmd(self) -> str:
         """Render subcomponent cmd."""
