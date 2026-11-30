@@ -10,11 +10,11 @@ from pathlib import Path
 from typing import Annotated, Literal, Optional, Union
 
 from pydantic import Field, SerializeAsAny, model_validator
-
 from rompy.core.config import BaseConfig
 from rompy.core.responses import Artifact, ArtifactType
 from rompy.formatting import get_formatted_header_footer
 from rompy.logging import get_logger
+
 from rompy_swan.components import boundary, cgrid, numerics
 from rompy_swan.components.group import (
     FORCING,
@@ -33,6 +33,7 @@ from rompy_swan.interface import (
     OutputInterface,
 )
 from rompy_swan.legacy import ForcingData, Outputs, SwanPhysics, SwanSpectrum
+from rompy_swan.subcomponents.boundary import HOTSINGLE
 
 logger = get_logger(__name__)
 
@@ -234,7 +235,7 @@ class SwanConfig(BaseConfig):
         commands. Paths describe serial SWAN outputs; MPI hotfile partitions
         are additionally discovered by :meth:`validate_outputs`.
         """
-        from rompy_swan.components.output import BaseWrite, TEST
+        from rompy_swan.components.output import TEST, BaseWrite
 
         artifacts = {}
 
@@ -390,6 +391,7 @@ class SwanConfig(BaseConfig):
         """
         # Import specific types if needed
         from rompy.logging import LoggingConfig
+
         from rompy_swan.grid import SwanGrid
 
         # Get ASCII mode setting from LoggingConfig
@@ -828,6 +830,8 @@ class SwanConfig(BaseConfig):
             ret["startup"] = self.startup.render()
         if self.initial:
             logger.debug("Rendering initial configuration")
+            if isinstance(self.initial.kind, HOTSINGLE):
+                self.initial.kind.stage_source(staging_dir)
             ret["initial"] = self.initial.render()
         if self.physics:
             logger.debug("Rendering physics configuration")

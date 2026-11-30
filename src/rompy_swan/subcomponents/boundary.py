@@ -8,8 +8,9 @@ including boundary segments, spectral parameters, and initial conditions.
 from typing import Annotated, Literal, Optional, Union
 
 from pydantic import Field, model_validator
-
+from rompy.core.data import DataBlob
 from rompy.logging import get_logger
+
 from rompy_swan.subcomponents.base import IJ, XY, BaseSubComponent
 
 logger = get_logger(__name__)
@@ -196,7 +197,7 @@ class PAR(BaseSubComponent):
         ge=-360.0,
         le=360.0,
     )
-    dd: Optional[float] = Field(
+    dd: float | None = Field(
         default=None,
         description=(
             "Coefficient of directional spreading; a `cos^m(θ)` distribution is "
@@ -388,7 +389,7 @@ class CONSTANTFILE(BaseSubComponent):
         description="Name of the file containing the boundary condition.",
         max_length=36,
     )
-    seq: Optional[int] = Field(
+    seq: int | None = Field(
         default=None,
         description=(
             "sequence number of geographic location in the file (see Appendix D); "
@@ -464,7 +465,7 @@ class VARIABLEFILE(BaseSubComponent):
     fname: list[Annotated[str, Field(max_length=36)]] = Field(
         description="Names of the files containing the boundary condition",
     )
-    seq: Optional[list[Annotated[int, Field(ge=1)]]] = Field(
+    seq: list[Annotated[int, Field(ge=1)]] | None = Field(
         default=None,
         description=(
             "sequence number of geographic location in the file (see Appendix D); "
@@ -613,6 +614,18 @@ class HOTSINGLE(BaseSubComponent):
             "FREE: free format, UNFORMATTED: binary format"
         ),
     )
+    source: DataBlob | None = Field(
+        default=None,
+        description=(
+            "Optional source staged as fname before rendering. SWAN INPUT always "
+            "refers to the local fname."
+        ),
+    )
+
+    def stage_source(self, staging_dir: str) -> None:
+        """Stage the source under fname, if configured."""
+        if self.source is not None:
+            self.source.get(staging_dir, name=self.fname)
 
     def cmd(self) -> str:
         """Render subcomponent cmd."""
