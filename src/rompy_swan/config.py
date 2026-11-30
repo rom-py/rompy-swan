@@ -831,7 +831,7 @@ class SwanConfig(BaseConfig):
         if self.initial:
             logger.debug("Rendering initial configuration")
             if isinstance(self.initial.kind, HOTSINGLE):
-                self.initial.kind.stage_source(staging_dir)
+                self.initial.kind.stage_source(staging_dir, self, period)
             ret["initial"] = self.initial.render()
         if self.physics:
             logger.debug("Rendering physics configuration")

@@ -5,9 +5,15 @@ This module contains subcomponents for defining boundary conditions in SWAN,
 including boundary segments, spectral parameters, and initial conditions.
 """
 
-from typing import Annotated, Literal, Optional, Union
+import hashlib
+import json
+import os
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from typing import Annotated, Literal, Union
 
-from pydantic import Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 from rompy.core.data import DataBlob
 from rompy.logging import get_logger
 
@@ -569,6 +575,17 @@ class ZERO(BaseSubComponent):
     )
 
 
+class RestartEvidence(BaseModel):
+    """Caller-supplied identity and compatibility claims for a preceding restart."""
+
+    identity: str = Field(min_length=1)
+    sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    previous_end: datetime
+    grid_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    spectrum_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+    physics_sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
+
+
 class HOTSINGLE(BaseSubComponent):
     """Hotstart single initial conditions.
 
@@ -614,6 +631,13 @@ class HOTSINGLE(BaseSubComponent):
             "FREE: free format, UNFORMATTED: binary format"
         ),
     )
+    evidence: RestartEvidence | None = Field(
+        default=None,
+        description=(
+            "Caller-supplied preceding-cycle identity, digest, end time and "
+            "compatibility fingerprints; not authenticated provenance."
+        ),
+    )
     source: DataBlob | None = Field(
         default=None,
         description=(
@@ -622,10 +646,56 @@ class HOTSINGLE(BaseSubComponent):
         ),
     )
 
-    def stage_source(self, staging_dir: str) -> None:
-        """Stage the source under fname, if configured."""
-        if self.source is not None:
-            self.source.get(staging_dir, name=self.fname)
+    @model_validator(mode="after")
+    def source_requires_evidence(self) -> "HOTSINGLE":
+        if self.source is not None and self.evidence is None:
+            raise ValueError("source-configured HOTSINGLE requires restart evidence")
+        return self
+
+    def stage_source(self, staging_dir: str, config=None, period=None) -> None:
+        """Verify caller-supplied restart claims and stage bytes without replacement."""
+        if self.source is None:
+            return
+        if self.evidence is None:
+            raise ValueError("source-configured HOTSINGLE requires restart evidence")
+        safe_name = Path(self.fname)
+        if (
+            safe_name.name != self.fname
+            or "\\" in self.fname
+            or self.fname in {"", ".", ".."}
+        ):
+            raise ValueError("HOTSINGLE fname must be a local filename")
+        stage = Path(staging_dir).resolve(strict=True)
+        destination = stage / self.fname
+        if destination.exists() or destination.is_symlink():
+            raise FileExistsError(
+                f"restart staging destination already exists: {destination}"
+            )
+        if period.start != self.evidence.previous_end:
+            raise ValueError("restart previous_end must equal current simulation start")
+        for name, value in (
+            ("grid_sha256", config.cgrid.grid),
+            ("spectrum_sha256", config.cgrid.spectrum),
+            ("physics_sha256", config.physics),
+        ):
+            actual = hashlib.sha256(
+                json.dumps(
+                    value.model_dump(mode="json") if value is not None else None,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode()
+            ).hexdigest()
+            if actual != getattr(self.evidence, name).lower():
+                raise ValueError(
+                    f"restart {name} does not match current SWAN configuration"
+                )
+        with tempfile.TemporaryDirectory(dir=stage) as temporary:
+            self.source.get(temporary, name="restart")
+            staged = Path(temporary) / "restart"
+            digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+            if digest != self.evidence.sha256.lower():
+                raise ValueError("restart bytes do not match supplied SHA-256")
+            os.link(staged, destination)
 
     def cmd(self) -> str:
         """Render subcomponent cmd."""
