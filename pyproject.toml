@@ -49,6 +49,9 @@ test = [
     "requests",
     "envyaml"
 ]
+docs = [
+    "rompy-docs>=0.1",
+]
 
 [project.entry-points."rompy.config"]
 swan = "rompy_swan.config:SwanConfig"

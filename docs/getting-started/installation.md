@@ -20,6 +20,7 @@ pip install "rompy-swan @ git+https://github.com/rom-py/rompy-swan.git"
 
 | Extra | Adds | Needed for |
 |---|---|---|
+| `docs` | [rompy-docs](https://github.com/rom-py/rompy-docs) | Building these docs |
 | `test` | pytest and test tools | Running the tests |
 | `dev` | pytest, ruff, mypy, coverage | Development |
 

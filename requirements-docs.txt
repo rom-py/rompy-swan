@@ -1,3 +1,0 @@
-# What the docs build needs on top of the package. It is not an extra of the package
-# because PyPI does not accept dependencies on a git repository.
-rompy-docs @ git+https://github.com/rom-py/rompy-docs.git

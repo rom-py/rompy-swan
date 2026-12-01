@@ -57,7 +57,7 @@ jobs:
       - name: Install package with docs dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[test]" -r requirements-docs.txt
+          pip install -e ".[docs,test]"
           # Temporary, until rompy 0.7.1 is on PyPI: the API pages include members
           # inherited from rompy, whose docstrings that release fixes.
           pip install --force-reinstall --no-deps "rompy @ git+https://github.com/rom-py/rompy.git@v0.7.1"
