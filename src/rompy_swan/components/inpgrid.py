@@ -15,6 +15,9 @@ from rompy_swan.types import GridOptions
 
 HERE = Path(__file__).parent
 
+# Input grids that SWAN reads as vectors, with x- and y-components in the same file
+VECTOR_GRIDS = (GridOptions.CURRENT, GridOptions.WIND)
+
 
 class INPGRID(BaseComponent, ABC):
     """SWAN input grid.
@@ -60,6 +63,28 @@ class INPGRID(BaseComponent, ABC):
             self.readinp.grid_type = self.grid_type
         return self
 
+    @model_validator(mode="after")
+    def check_readinp_headers(self) -> "INPGRID":
+        """Check the header arguments of READINP are valid for this input grid.
+
+        SWAN only reads `nhedt` for nonstationary grids and `nhedvec` for vector
+        variables, and rejects the READINP command if they are given otherwise.
+
+        """
+        if self.readinp.nhedt is not None and self.nonstationary is None:
+            raise ValueError(
+                f"readinp.nhedt is only valid for nonstationary input grids but the "
+                f"{self.grid_type.value} grid is stationary, define `nonstationary` "
+                "or do not set nhedt"
+            )
+        if self.readinp.nhedvec is not None and self.grid_type not in VECTOR_GRIDS:
+            raise ValueError(
+                f"readinp.nhedvec is only valid for the vector grids "
+                f"{[grid.value for grid in VECTOR_GRIDS]}, do not set it for the "
+                f"{self.grid_type.value} grid"
+            )
+        return self
+
     def cmd(self) -> str:
         return f"INPGRID {self.grid_type.upper()}"
 
@@ -72,10 +97,10 @@ class REGULAR(INPGRID):
         INPGRID [grid_type] REGULAR [xpinp] [ypinp] [alpinp] [mxinp] [myinp] &
             [dxinp] [dyinp] (EXCEPTION [excval]) &
             (NONSTATIONARY [tbeginp] [deltinp] ->SEC|MIN|HR|DAY [tendinp])
-        READGRID [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
+        READINP [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
             ->FREE|FORMAT|UNFORMATTED ('form'|[idfm])
 
-    This is a group component that includes an `INPGRID` and a `READGRID` component.
+    This is a group component that includes an `INPGRID` and a `READINP` component.
 
     Examples
     --------
@@ -197,10 +222,10 @@ class CURVILINEAR(INPGRID):
         INPGRID [grid_type] CURVILINEAR [stagrx] [stagry] [mxinp] [myinp] &
             (EXCEPTION [excval]) &
             (NONSTATIONARY [tbeginp] [deltinp] ->SEC|MIN|HR|DAY [tendinp])
-        READGRID [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
+        READINP [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
             ->FREE|FORMAT|UNFORMATTED ('form'|[idfm])
 
-    This is a group component that includes an `INPGRID` and a `READGRID` component.
+    This is a group component that includes an `INPGRID` and a `READINP` component.
 
     Examples
     --------
@@ -284,10 +309,10 @@ class UNSTRUCTURED(INPGRID):
 
         INPGRID [grid_type] UNSTRUCTURED EXCEPTION [excval]) &
             (NONSTATIONARY [tbeginp] [deltinp] ->SEC|MIN|HR|DAY [tendinp])
-        READGRID [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
+        READINP [grid_type] [fac] 'fname1' [idla] [nhedf] ([nhedt]) ([nhedvec]) &
             ->FREE|FORMAT|UNFORMATTED ('form'|[idfm])
 
-    This is a group component that includes an `INPGRID` and a `READGRID` component.
+    This is a group component that includes an `INPGRID` and a `READINP` component.
 
     Examples
     --------

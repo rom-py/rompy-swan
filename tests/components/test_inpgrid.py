@@ -181,3 +181,35 @@ def test_inpgrids_wind_constant_deprecated():
 def test_inpgrids_ice_constant_deprecated():
     with pytest.warns(DeprecationWarning, match="ICE.*deprecated"):
         INPGRIDS(inpgrids=[ICE(aice=0.8, hice=2.0)])
+
+
+def test_inpgrid_stationary_scalar_readinp():
+    inpgrid = UNSTRUCTURED(grid_type="bottom", readinp=READINP(fname1="bottom.txt"))
+    assert inpgrid.cmd() == [
+        "INPGRID BOTTOM UNSTRUCTURED",
+        "READINP BOTTOM fac=1.0 fname1='bottom.txt' idla=1 nhedf=0 FREE",
+    ]
+
+
+@pytest.mark.parametrize("grid_type", ["bottom", "wind"])
+def test_inpgrid_nhedt_needs_nonstationary(nonstat, grid_type):
+    kwargs = dict(grid_type=grid_type, readinp=READINP(fname1="test.txt", nhedt=1))
+    assert "nhedt=1" in UNSTRUCTURED(nonstationary=nonstat, **kwargs).cmd()[-1]
+    with pytest.raises(ValidationError, match="nhedt is only valid for nonstat"):
+        UNSTRUCTURED(**kwargs)
+
+
+@pytest.mark.parametrize("grid_type", [g.value for g in GridOptions])
+def test_inpgrid_nhedvec_needs_vector(grid_type):
+    kwargs = dict(grid_type=grid_type, readinp=READINP(fname1="test.txt", nhedvec=1))
+    if grid_type in ["current", "wind"]:
+        assert "nhedvec=1" in UNSTRUCTURED(**kwargs).cmd()[-1]
+    else:
+        with pytest.raises(ValidationError, match="nhedvec is only valid for"):
+            UNSTRUCTURED(**kwargs)
+
+
+@pytest.mark.parametrize("grid_type", ["vx", "vy", "wx", "wy"])
+def test_inpgrid_component_grids_not_supported(grid_type, readinp):
+    with pytest.raises(ValidationError):
+        UNSTRUCTURED(grid_type=grid_type, readinp=readinp)

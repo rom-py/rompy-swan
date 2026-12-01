@@ -45,6 +45,8 @@ Breaking Changes
 ----------------
 * ``COMPUTE`` is now the single computation of stationary mode and no longer takes ``times``, ``i0`` or ``i1``. Its times duplicated ``COMPUTE_STAT`` and ``COMPUTE_NONSTAT``, which remain the components for computations at given times, and ``i0`` and ``i1`` were never written.
 * Configurations in stationary mode (no ``startup.mode``) with ``COMPUTE_STAT`` now fail validation. They produced INPUT files that SWAN rejected; use ``COMPUTE`` or set ``MODE NONSTATIONARY``.
+* ``READINP.nhedt`` and ``READINP.nhedvec`` default to ``None`` instead of ``0`` and are only written when set. The input grid components (``REGULAR``, ``CURVILINEAR``, ``UNSTRUCTURED``) now fail validation if ``nhedt`` is set for a stationary grid or ``nhedvec`` for a grid other than ``current`` and ``wind``, since SWAN rejects them there; remove them from such grids.
+* The ``vx``, ``vy``, ``wx`` and ``wy`` input grid types are removed from ``GridOptions``. They rendered ``READINP VX`` (etc.), which is not a SWAN command, so they never worked. Use ``current`` and ``wind``, which take both components on the same grid; separate grids for each component are not supported.
 
 Deprecations
 ------------
@@ -60,6 +62,7 @@ Bug Fixes
 * Input grids other than the bottom (wind, currents, water level, ...) now write missing values as the declared exception value instead of ``nan``, write rows along the y axis whatever the dimension order of the dataset, and raise a clear error when fewer than two times are available.
 * The exception value of input grids is now multiplied by ``fac``, as SWAN expects. With ``fac=-1`` (elevation data) missing points were previously read as 99 m deep water.
 * The ``READINP`` command of input grids written by the data interface only includes the vector ``nhedvec`` argument for ``WIND`` and ``CURRENT``. It was written for every variable, so SWAN rejected scalar nonstationary grids such as ``WLEVEL`` with ``Illegal keyword: FREE``. By `@hrapizo <https://github.com/hrapizo>`_ (`#28 <https://github.com/rom-py/rompy-swan/pull/28>`_), thanks for the first contribution!
+* Hand-written input grids (``REGULAR``, ``CURVILINEAR``, ``UNSTRUCTURED`` in ``INPGRIDS``) no longer write ``nhedt=0 nhedvec=0`` in every ``READINP`` command. SWAN only accepts ``nhedt`` for nonstationary grids and ``nhedvec`` for ``WIND`` and ``CURRENT``, so it rejected for example every stationary bottom grid with ``Illegal keyword: NHEDT`` unless ``maxerr=3`` was set.
 * Boundary points along a side no longer repeat the end point when the spacing divides the side length exactly, which gave ``BoundspecSegmentXY`` a zero-length segment.
 * ``NUMERIC`` now renders its ``csigma`` and ``setup`` options, which were silently dropped.
 * ``SPEC1D`` renders ``SPEC1D`` instead of ``SPEC2D``; ``CURVILINEAR`` renders ``yexc`` instead of repeating ``xexc``; ``CSIGMA`` and ``OUTPUT_OPTIONS`` have their own ``model_type`` values (``csigma`` and ``output_options``).

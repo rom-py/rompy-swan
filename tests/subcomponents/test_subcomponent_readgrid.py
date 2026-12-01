@@ -95,3 +95,32 @@ def test_readinp_negative_fac():
 
     readinp = READINP(grid_type="bottom", fname1="bottom.txt", fac=-1.0)
     assert "fac=-1.0" in readinp.render()
+
+
+def test_coord_renders_nhedvec():
+    readcoord = READCOORD(fname="grid_coords.txt")
+    assert readcoord.render() == (
+        "READGRID COORDINATES fac=1.0 fname='grid_coords.txt' idla=1 nhedf=0 "
+        "nhedvec=0 FREE"
+    )
+
+
+def test_readinp_headers_only_rendered_if_set():
+    from rompy_swan.subcomponents.readgrid import READINP
+
+    readinp = READINP(grid_type="bottom", fname1="bottom.txt")
+    assert readinp.render() == (
+        "READINP BOTTOM fac=1.0 fname1='bottom.txt' idla=1 nhedf=0 FREE"
+    )
+    readinp = READINP(grid_type="wlevel", fname1="wlevel.txt", nhedt=1)
+    assert readinp.render() == (
+        "READINP WLEVEL fac=1.0 fname1='wlevel.txt' idla=1 nhedf=0 nhedt=1 FREE"
+    )
+    readinp = READINP(grid_type="wind", fname1="wind.txt", nhedvec=1)
+    assert readinp.render() == (
+        "READINP WIND fac=1.0 fname1='wind.txt' idla=1 nhedf=0 nhedvec=1 FREE"
+    )
+    readinp = READINP(grid_type="wind", fname1="wind.txt", nhedt=1, nhedvec=0)
+    assert readinp.render() == (
+        "READINP WIND fac=1.0 fname1='wind.txt' idla=1 nhedf=0 nhedt=1 nhedvec=0 FREE"
+    )
