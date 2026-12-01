@@ -70,7 +70,7 @@ class MYCMD(BaseComponent):
 The docs are built with [ProperDocs](https://github.com/ProperDocs/properdocs) (a maintained fork of MkDocs 1.6), Material and mkdocstrings, using the shared configuration from [rompy-docs](https://github.com/rom-py/rompy-docs):
 
 ```bash
-pip install -e ".[docs,test]"
+pip install -e ".[test]" -r requirements-docs.txt
 python -c "import tests.conftest"           # download the example data into tests/data
 properdocs serve -f mkdocs.yml              # live preview
 properdocs build --strict -f mkdocs.yml     # what CI runs

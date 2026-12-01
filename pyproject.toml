@@ -49,9 +49,6 @@ test = [
     "requests",
     "envyaml"
 ]
-docs = [
-    "rompy-docs @ git+https://github.com/rom-py/rompy-docs.git",
-]
 
 [project.entry-points."rompy.config"]
 swan = "rompy_swan.config:SwanConfig"
