@@ -58,10 +58,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[test]" -r requirements-docs.txt
-          # Temporary, until rompy's docs branch is merged and released: the API
-          # pages include members inherited from rompy, whose docstrings it fixes.
-          # The branch has the same version number as the release, so force the reinstall.
-          pip install --force-reinstall --no-deps "rompy @ git+https://github.com/rom-py/rompy.git@docs-restructure"
+          # Temporary, until rompy 0.7.1 is on PyPI: the API pages include members
+          # inherited from rompy, whose docstrings that release fixes.
+          pip install --force-reinstall --no-deps "rompy @ git+https://github.com/rom-py/rompy.git@v0.7.1"
 
       # The examples read data from tests/data, downloaded from rompy-test-data
       - name: Download the example data
