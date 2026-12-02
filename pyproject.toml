@@ -50,10 +50,7 @@ test = [
     "envyaml"
 ]
 docs = [
-    "mkdocs",
-    "mkdocs-material",
-    "mkdocstrings[python]",
-    "mkdocs-jupyter"
+    "rompy-docs>=0.1",
 ]
 
 [project.entry-points."rompy.config"]
