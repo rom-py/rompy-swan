@@ -58,17 +58,9 @@ class GridOptions(str, Enum):
     WLEVEL: "wlevel"
         Water level grid.
     CURRENT: "current"
-        Current field grid.
-    VX: "vx"
-        Current field x-component grid.
-    VY: "vy"
-        Current field y-component grid.
+        Current field grid (x- and y-components on the same grid).
     WIND: "wind"
-        Wind velocity grid.
-    WX: "wx"
-        Wind velocity x-component grid.
-    WY: "wy"
-        Wind velocity y-component grid.
+        Wind velocity grid (x- and y-components on the same grid).
     FRICTION: "friction"
         Bottom friction grid.
     NPLANTS: "nplants"
@@ -86,16 +78,19 @@ class GridOptions(str, Enum):
     TSS: "tss"
         Sea-swell mean wave period.
 
+    Note
+    ----
+    The SWAN options `VX`, `VY`, `WX` and `WY`, which define separate input grids for
+    the x- and y-components of the current or wind (e.g., from a staggered grid), are
+    not supported. SWAN reads both components with a single `READINP CURRENT` or
+    `READINP WIND` command, which the input grid components cannot express.
+
     """
 
     BOTTOM = "bottom"
     WLEVEL = "wlevel"
     CURRENT = "current"
-    VX = "vx"
-    VY = "vy"
     WIND = "wind"
-    WX = "wx"
-    WY = "wy"
     FRICTION = "friction"
     NPLANTS = "nplants"
     TURBVISC = "turbvisc"

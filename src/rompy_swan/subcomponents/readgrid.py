@@ -167,14 +167,6 @@ class READGRID(BaseSubComponent, ABC):
         ),
         ge=0,
     )
-    nhedvec: int = Field(
-        default=0,
-        description=(
-            "For each vector variable: number of header lines in the file "
-            "at the start of each component (e.g., x- or y-component)"
-        ),
-        ge=0,
-    )
     format: Literal["free", "fixed", "unformatted"] = Field(
         default="free",
         description=(
@@ -258,6 +250,14 @@ class READCOORD(READGRID):
         default="coordinates", description="Type of the SWAN grid file"
     )
     fname: str = Field(description="Name of the SWAN coordinates file")
+    nhedvec: int = Field(
+        default=0,
+        description=(
+            "Number of header lines in the file at the start of each component "
+            "(x- or y-coordinates)"
+        ),
+        ge=0,
+    )
 
     def cmd(self) -> str:
         repr = (
@@ -273,8 +273,15 @@ class READINP(READGRID):
 
     ```text
     READINP GRID_TYPE [fac] ('fname1' | SERIES 'fname2') [idla] [nhedf] &
-        ([nhedt]) [nhedvec] FREE|FORMAT ('form'|idfm)|UNFORMATTED`
+        ([nhedt]) ([nhedvec]) FREE|FORMAT ('form'|idfm)|UNFORMATTED`
     ```
+
+    Note
+    ----
+    SWAN only reads `nhedt` if the input grid is nonstationary and `nhedvec` if the
+    variable is a vector (`current` or `wind`), and rejects them otherwise. They are
+    only rendered if they are set, and the input grid component checks that they
+    are valid for its grid type.
 
     Examples
     --------
@@ -287,6 +294,14 @@ class READINP(READGRID):
         fac=1.0,
         idla=3,
         format="free",
+    )
+    print(readinp.render())
+    readinp = READINP(
+        grid_type="wind",
+        fname1="wind.txt",
+        idla=3,
+        nhedt=1,
+        nhedvec=1,
     )
     print(readinp.render())
     ```
@@ -313,13 +328,22 @@ class READINP(READGRID):
             "should start with the start of an input time step)"
         ),
     )
-    nhedt: int = Field(
-        default=0,
+    nhedt: Optional[int] = Field(
+        default=None,
         description=(
-            "Only if variable is time dependent: number of header lines in the file "
-            "at the start of each time level. A time step may start with more header "
-            "lines than `nhedt` because the variable may be a vector variable which "
-            "has its own header lines (see `nhedvec`)"
+            "Only if the input grid is nonstationary: number of header lines in the "
+            "file at the start of each time level (SWAN default: 0). A time step may "
+            "start with more header lines than `nhedt` because the variable may be "
+            "a vector variable which has its own header lines (see `nhedvec`)"
+        ),
+        ge=0,
+    )
+    nhedvec: Optional[int] = Field(
+        default=None,
+        description=(
+            "Only for the vector variables `current` and `wind`: number of header "
+            "lines in the file at the start of each component, e.g., x- or "
+            "y-component (SWAN default: 0)"
         ),
         ge=0,
     )
@@ -336,5 +360,10 @@ class READINP(READGRID):
         repr = f"READINP {self.grid_type.upper()} fac={self.fac} fname1='{self.fname1}'"
         if self.fname2:
             repr += f" SERIES fname2='{self.fname2}'"
-        repr += f" idla={self.idla} nhedf={self.nhedf} nhedt={self.nhedt} nhedvec={self.nhedvec} {self.format_repr}"
+        repr += f" idla={self.idla} nhedf={self.nhedf}"
+        if self.nhedt is not None:
+            repr += f" nhedt={self.nhedt}"
+        if self.nhedvec is not None:
+            repr += f" nhedvec={self.nhedvec}"
+        repr += f" {self.format_repr}"
         return repr
