@@ -1,0 +1,2476 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Configure and run the SWAN spectral wave model from Python and YAML">
+      
+      
+      
+        <link rel="canonical" href="https://rom-py.github.io/rompy-swan/user-guide/numerics/">
+      
+      
+        <link rel="prev" href="../physics/">
+      
+      
+        <link rel="next" href="../output/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Numerics - rompy-swan</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/rompy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#numerics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <nav class="rompy-sites" aria-label="rompy documentation sites">
+  <div class="rompy-sites__inner md-grid"><a class="rompy-sites__link" href="https://rom-py.github.io/rompy/">rompy</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-xbeach/">XBeach</a><a class="rompy-sites__link rompy-sites__link--active" href="https://rom-py.github.io/rompy-swan/" aria-current="true">SWAN</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-schism/">SCHISM</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-notebooks/">Notebooks</a>
+  </div>
+</nav>
+  
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="rompy-swan" class="md-header__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rompy-swan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Numerics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="rompy-swan" class="md-nav__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    rompy-swan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How rompy-swan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computational-grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-grids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stationary and nonstationary runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#propagation-scheme-prop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagation scheme: PROP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-stop-iterating-numeric-stopc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to stop iterating: NUMERIC STOPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refraction-and-frequency-shifting-dirimpl-sigimpl-ctheta-csigma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refraction and frequency shifting: DIRIMPL, SIGIMPL, CTHETA, CSIGMA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-set-up-solver-numeric-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The set-up solver: NUMERIC SETUP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-time-step-of-nonstationary-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The time step of nonstationary runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-change-the-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to change the defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running SWAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hotstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotstart and chained runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and boundary interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/startup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/inpgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lockup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lockup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/subcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subcomponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/rom-py/rompy-swan/blob/main/HISTORY.rst" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#propagation-scheme-prop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Propagation scheme: PROP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-stop-iterating-numeric-stopc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to stop iterating: NUMERIC STOPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refraction-and-frequency-shifting-dirimpl-sigimpl-ctheta-csigma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refraction and frequency shifting: DIRIMPL, SIGIMPL, CTHETA, CSIGMA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-set-up-solver-numeric-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The set-up solver: NUMERIC SETUP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-time-step-of-nonstationary-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The time step of nonstationary runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-to-change-the-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When to change the defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="numerics">Numerics<a class="headerlink" href="#numerics" title="Permanent link">&para;</a></h1>
+<p>Two commands set SWAN's numerical methods: <code>PROP</code> chooses the propagation scheme in geographic space, and <code>NUMERIC</code> sets when the iterations of a computation stop and how the implicit schemes in direction and frequency space behave. They are the <a class="autorefs autorefs-internal" title="            prop
+
+
+  
+      pydantic-field
+  " href="../../reference/config/#rompy_swan.config.SwanConfig.prop"><code>prop</code></a> and <a class="autorefs autorefs-internal" title="            numeric
+
+
+  
+      pydantic-field
+  " href="../../reference/config/#rompy_swan.config.SwanConfig.numeric"><code>numeric</code></a> fields of <a class="autorefs autorefs-internal" title="            SwanConfig
+
+
+  
+      pydantic-model
+  " href="../../reference/config/#rompy_swan.config.SwanConfig"><code>SwanConfig</code></a>, written after the physics. SWAN's defaults suit most models; this page explains the options and when to change them. The time step of a nonstationary run is not set here but by the run period (see <a href="#the-time-step-of-nonstationary-runs">below</a>).</p>
+<h2 id="propagation-scheme-prop">Propagation scheme: PROP<a class="headerlink" href="#propagation-scheme-prop" title="Permanent link">&para;</a></h2>
+<p>Without <code>PROP</code>, or with <code>PROP()</code> and no scheme, SWAN chooses the scheme from the mode and the grid:</p>
+<table>
+<thead>
+<tr>
+<th>Computation</th>
+<th>SWAN's scheme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stationary, regular or curvilinear grid</td>
+<td>SORDUP, second-order upwind</td>
+</tr>
+<tr>
+<td>Nonstationary, regular or curvilinear grid</td>
+<td>S&amp;L, third-order Stelling and Leendertse</td>
+</tr>
+<tr>
+<td>Unstructured grid</td>
+<td>first-order upwind</td>
+</tr>
+</tbody>
+</table>
+<p><a class="autorefs autorefs-internal" title="            PROP
+
+
+  
+      pydantic-model
+  " href="../../reference/numerics/#rompy_swan.components.numerics.PROP"><code>PROP</code></a> changes it with its <a class="autorefs autorefs-internal" title="            scheme
+
+
+  
+      pydantic-field
+  " href="../../reference/numerics/#rompy_swan.components.numerics.PROP.scheme"><code>scheme</code></a>:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" title="            BSBT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.BSBT"><code>BSBT</code></a>: the first-order upwind scheme. It is robust and unconditionally stable but more diffusive. Use it with large nonstationary time steps (Courant numbers above 10), with grids that change resolution abruptly (the higher-order schemes lose accuracy on curvilinear grids that do not vary gradually), or when SWAN advises it in <code>PRINT</code>.</li>
+<li><a class="autorefs autorefs-internal" title="            GSE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.GSE"><code>GSE</code></a>: the S&amp;L scheme with added diffusion against the garden-sprinkler effect, the break-up of swell into separate rays over long distances. Its <a class="autorefs autorefs-internal" title="            waveage
+
+
+  
+      pydantic-field
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.GSE.waveage"><code>waveage</code></a>, a <a class="autorefs autorefs-internal" title="            Delt
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.time.Delt"><code>Delt</code></a>, should match the travel time of the waves across the domain.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROP</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">BSBT</span><span class="p">,</span> <span class="n">GSE</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">Delt</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">PROP</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">PROP</span><span class="p">(</span><span class="n">scheme</span><span class="o">=</span><span class="n">BSBT</span><span class="p">())</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">PROP</span><span class="p">(</span><span class="n">scheme</span><span class="o">=</span><span class="n">GSE</span><span class="p">(</span><span class="n">waveage</span><span class="o">=</span><span class="n">Delt</span><span class="p">(</span><span class="n">delt</span><span class="o">=</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">12</span><span class="p">),</span> <span class="n">dfmt</span><span class="o">=</span><span class="s2">"hr"</span><span class="p">)))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>PROP
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>PROP BSBT
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>PROP GSE waveage=12.0 HR
+</code></pre></div>
+<p>The added diffusion makes the S&amp;L scheme conditionally stable. If a run with <code>GSE</code> becomes unstable, the SWAN manual suggests, in order: a smaller time step, a lower <code>waveage</code>, a finer directional resolution, or a coarser geographic resolution. On unstructured grids the first-order scheme already damps the garden-sprinkler effect.</p>
+<h2 id="when-to-stop-iterating-numeric-stopc">When to stop iterating: NUMERIC STOPC<a class="headerlink" href="#when-to-stop-iterating-numeric-stopc" title="Permanent link">&para;</a></h2>
+<p>SWAN solves each stationary computation, and each nonstationary time step, iteratively. The <a class="autorefs autorefs-internal" title="            stop
+
+
+  
+      pydantic-field
+  " href="../../reference/numerics/#rompy_swan.components.numerics.NUMERIC.stop"><code>stop</code></a> field of <a class="autorefs autorefs-internal" title="            NUMERIC
+
+
+  
+      pydantic-model
+  " href="../../reference/numerics/#rompy_swan.components.numerics.NUMERIC"><code>NUMERIC</code></a> sets the stopping criterion. <a class="autorefs autorefs-internal" title="            STOPC
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.STOPC"><code>STOPC</code></a>, SWAN's default criterion (Zijlema and Van der Westhuysen, 2005), stops when, in more than <code>npnts</code> percent of the wet grid points, the change in Hs from one iteration to the next is small and the iteration curve of Hs has flattened:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>SWAN default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dabs</code></td>
+<td>maximum absolute change in Hs (m)</td>
+<td>0.005 (0.05 with the QC model of <code>SCAT</code>)</td>
+</tr>
+<tr>
+<td><code>drel</code></td>
+<td>maximum relative change in Hs</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td><code>curvat</code></td>
+<td>maximum curvature of the iteration curve of Hs, normalised with Hs</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td><code>npnts</code></td>
+<td>percentage of wet points that must meet the criteria</td>
+<td>99.5</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>maximum number of iterations: <a class="autorefs autorefs-internal" title="            STAT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.STAT"><code>STAT</code></a> or <a class="autorefs autorefs-internal" title="            NONSTAT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.NONSTAT"><code>NONSTAT</code></a></td>
+<td>see below</td>
+</tr>
+<tr>
+<td><code>limiter</code></td>
+<td>the action limiter: the maximum change per iteration of the energy density in a spectral bin, as a fraction of the Phillips level</td>
+<td>0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>mode</code> sets the iterations for the kind of computation:</p>
+<ul>
+<li><code>STAT(mxitst=...)</code> for stationary computations (<code>COMPUTE</code>, <code>COMPUTE_STAT</code>): at most <code>mxitst</code> iterations, SWAN default 50. Its <code>alfa</code> adds frequency-dependent under-relaxation, recommended with diffraction (<code>alfa=0.01</code>).</li>
+<li><code>NONSTAT(mxitns=...)</code> for the time steps of <code>COMPUTE_NONSTAT</code>: at most <code>mxitns</code> iterations per step, SWAN default 1. One iteration per step is enough with steps of 10 minutes or less; more help with longer steps.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NUMERIC</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NONSTAT</span><span class="p">,</span> <span class="n">STAT</span><span class="p">,</span> <span class="n">STOPC</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">STOPC</span><span class="p">(</span><span class="n">dabs</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span> <span class="n">drel</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">curvat</span><span class="o">=</span><span class="mf">0.005</span><span class="p">,</span> <span class="n">npnts</span><span class="o">=</span><span class="mf">99.5</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">STAT</span><span class="p">(</span><span class="n">mxitst</span><span class="o">=</span><span class="mi">50</span><span class="p">)))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">STOPC</span><span class="p">(</span><span class="n">npnts</span><span class="o">=</span><span class="mf">99.5</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">NONSTAT</span><span class="p">(</span><span class="n">mxitns</span><span class="o">=</span><span class="mi">3</span><span class="p">)))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NUMERIC
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>NUMERIC STOPC dabs=0.005 drel=0.01 curvat=0.005 npnts=99.5 STATIONARY mxitst=50
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>NUMERIC STOPC npnts=99.5 NONSTATIONARY mxitns=3
+</code></pre></div>
+<p>Raise <code>mxitst</code> or lower <code>npnts</code> when a stationary computation stops before converging (<code>PRINT</code> reports the accuracy reached at each iteration); tighten <code>dabs</code>, <code>drel</code> and <code>curvat</code> for sensitivity studies, where small differences between runs matter.</p>
+<p><a class="autorefs autorefs-internal" title="            ACCUR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.ACCUR"><code>ACCUR</code></a> is the older criterion on changes in Hs and Tm01 (<code>drel</code>, <code>dhoval</code>, <code>dtoval</code>, <code>npnts</code>), obsolete since SWAN 41.01 and kept for old configurations. A maximum of zero iterations, <code>STAT(mxitst=0)</code>, is a quick way to check that SWAN reads every input without computing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">ACCUR</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">ACCUR</span><span class="p">(</span><span class="n">drel</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">dhoval</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">dtoval</span><span class="o">=</span><span class="mf">0.02</span><span class="p">,</span> <span class="n">npnts</span><span class="o">=</span><span class="mf">98.0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">STAT</span><span class="p">(</span><span class="n">mxitst</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NUMERIC ACCUR drel=0.02 dhoval=0.02 dtoval=0.02 npnts=98.0 STATIONARY mxitst=0
+</code></pre></div>
+<h2 id="refraction-and-frequency-shifting-dirimpl-sigimpl-ctheta-csigma">Refraction and frequency shifting: DIRIMPL, SIGIMPL, CTHETA, CSIGMA<a class="headerlink" href="#refraction-and-frequency-shifting-dirimpl-sigimpl-ctheta-csigma" title="Permanent link">&para;</a></h2>
+<p>These options tune the implicit schemes for refraction (propagation in direction) and frequency shifting (propagation in frequency, with currents or time-varying depth). They rarely need changing.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Component</th>
+<th>What it sets</th>
+<th>SWAN default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dirimpl</code></td>
+<td><a class="autorefs autorefs-internal" title="            DIRIMPL
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.DIRIMPL"><code>DIRIMPL</code></a></td>
+<td><code>cdd</code>: 0 is a central scheme (most accurate, may oscillate), 1 a first-order upwind scheme (diffusive, better with strong depth or current gradients)</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><code>sigimpl</code></td>
+<td><a class="autorefs autorefs-internal" title="            SIGIMPL
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.SIGIMPL"><code>SIGIMPL</code></a></td>
+<td><code>css</code>, the same choice for frequency shifting, and the SIP solver's stopping criterion <code>eps2</code>, output <code>outp</code> and iterations <code>niter</code></td>
+<td><code>css=0.5</code></td>
+</tr>
+<tr>
+<td><code>ctheta</code></td>
+<td><a class="autorefs autorefs-internal" title="            CTHETA
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.CTHETA"><code>CTHETA</code></a></td>
+<td>limits the directional turning rate with a CFL criterion <code>cfl</code></td>
+<td>not active; 0.9 when given</td>
+</tr>
+<tr>
+<td><code>csigma</code></td>
+<td><a class="autorefs autorefs-internal" title="            CSIGMA
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.CSIGMA"><code>CSIGMA</code></a></td>
+<td>limits the frequency-shifting rate with a CFL criterion <code>cfl</code></td>
+<td>not active; 0.9 when given</td>
+</tr>
+</tbody>
+</table>
+<p><code>CTHETA</code> and <code>CSIGMA</code> help where a coarse bathymetry or current turns the waves or shifts their frequency excessively at single grid points, for example at steep shelf edges. Use <code>cdd=1</code> or <code>css=1</code> when strong gradients cause wiggles in the results.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">CSIGMA</span><span class="p">,</span> <span class="n">CTHETA</span><span class="p">,</span> <span class="n">DIRIMPL</span><span class="p">,</span> <span class="n">SIGIMPL</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">numeric</span> <span class="o">=</span> <span class="n">NUMERIC</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">dirimpl</span><span class="o">=</span><span class="n">DIRIMPL</span><span class="p">(</span><span class="n">cdd</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">sigimpl</span><span class="o">=</span><span class="n">SIGIMPL</span><span class="p">(</span><span class="n">css</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">ctheta</span><span class="o">=</span><span class="n">CTHETA</span><span class="p">(</span><span class="n">cfl</span><span class="o">=</span><span class="mf">0.9</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">csigma</span><span class="o">=</span><span class="n">CSIGMA</span><span class="p">(</span><span class="n">cfl</span><span class="o">=</span><span class="mf">0.9</span><span class="p">),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">numeric</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NUMERIC DIRIMPL cdd=1.0 SIGIMPL css=0.5 CTHETA cfl=0.9 CSIGMA cfl=0.9
+</code></pre></div>
+<h2 id="the-set-up-solver-numeric-setup">The set-up solver: NUMERIC SETUP<a class="headerlink" href="#the-set-up-solver-numeric-setup" title="Permanent link">&para;</a></h2>
+<p>With wave-induced set-up (the <code>SETUP</code> physics command), SWAN solves an extra equation for the set-up. The <code>setup</code> field of <code>NUMERIC</code>, a <a class="autorefs autorefs-internal" title="            SETUP
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.numerics.SETUP"><code>SETUP</code></a> from <code>rompy_swan.subcomponents.numerics</code> (not the physics <code>SETUP</code>), sets the solver's stopping criterion <code>eps2</code>, its output to <code>PRINT</code> (<code>outp</code>, 0 to 3) and its maximum iterations <code>niter</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">SETUP</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">STOPC</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">STAT</span><span class="p">(</span><span class="n">mxitst</span><span class="o">=</span><span class="mi">50</span><span class="p">)),</span> <span class="n">setup</span><span class="o">=</span><span class="n">SETUP</span><span class="p">(</span><span class="n">eps2</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">outp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">niter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NUMERIC STOPC STATIONARY mxitst=50 SETUP eps2=1e-06 outp=0 niter=1000
+</code></pre></div>
+<h2 id="the-time-step-of-nonstationary-runs">The time step of nonstationary runs<a class="headerlink" href="#the-time-step-of-nonstationary-runs" title="Permanent link">&para;</a></h2>
+<p>In nonstationary mode, the computational time step <code>deltc</code> of <code>COMPUTE NONSTATIONARY</code> is the <code>interval</code> of the run period, a <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/time/#rompy.core.time.TimeRange"><code>TimeRange</code></a>; see <a href="../modes/">Stationary and nonstationary runs</a>. The SWAN manual advises steps of at most 10 minutes, and a Courant number (the number of cells the fastest waves cross in one step) below 10 with the higher-order S&amp;L scheme. Above that SWAN stops with an error in <code>PRINT</code>; shorten the step or use <code>PROP BSBT</code>.</p>
+<p>The fastest waves are the longest swell, with a deep-water group velocity of g T / (4π). For the longest period of the spectral grid (1 / <code>flow</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">courant</span><span class="p">(</span><span class="n">flow</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dx_degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">latitude</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="n">timedelta</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="sd">"""Courant number of the longest swell on a spherical grid."""</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">group_velocity</span> <span class="o">=</span> <span class="mf">9.81</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">flow</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># m/s</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">dx</span> <span class="o">=</span> <span class="n">dx_degrees</span> <span class="o">*</span> <span class="mi">111_000</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">latitude</span><span class="p">))</span>  <span class="c1"># m, east-west cell size</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="k">return</span> <span class="n">group_velocity</span> <span class="o">*</span> <span class="n">step</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="n">dx</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">for</span> <span class="n">dx</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">]:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">for</span> <span class="n">minutes</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">]:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="n">value</span> <span class="o">=</span> <span class="n">courant</span><span class="p">(</span><span class="n">flow</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">dx_degrees</span><span class="o">=</span><span class="n">dx</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=-</span><span class="mf">32.0</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="n">timedelta</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="n">minutes</span><span class="p">))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dx=</span><span class="si">{</span><span class="n">dx</span><span class="si">}</span><span class="s2">°, </span><span class="si">{</span><span class="n">minutes</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> min: Courant number </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>dx=0.5°, 10 min: Courant number   0.2
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>dx=0.5°, 30 min: Courant number   0.7
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>dx=0.5°, 60 min: Courant number   1.5
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>dx=0.02°, 10 min: Courant number   6.2
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>dx=0.02°, 30 min: Courant number  18.7
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>dx=0.02°, 60 min: Courant number  37.3
+</code></pre></div>
+<p>On a coarse regional grid a step of an hour is fine; on a 2 km coastal grid, 10 minutes is close to the limit. For small domains, a series of stationary computations (<code>COMPUTE_STAT</code> in nonstationary mode) is an alternative to many short steps.</p>
+<h2 id="when-to-change-the-defaults">When to change the defaults<a class="headerlink" href="#when-to-change-the-defaults" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Setting to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nonstationary run stops with a CFL error</td>
+<td>shorter run interval, or <code>PROP(scheme=BSBT())</code></td>
+</tr>
+<tr>
+<td>Swell breaks into rays far from its source</td>
+<td><code>PROP(scheme=GSE(waveage=...))</code></td>
+</tr>
+<tr>
+<td>Stationary computation does not converge</td>
+<td>higher <code>STAT(mxitst=...)</code>, lower <code>npnts</code>; with diffraction <code>alfa=0.01</code></td>
+</tr>
+<tr>
+<td>Wiggles near steep bathymetry or strong currents</td>
+<td><code>DIRIMPL(cdd=1.0)</code>, <code>SIGIMPL(css=1.0)</code>, <code>CTHETA</code>, <code>CSIGMA</code></td>
+</tr>
+<tr>
+<td>Sensitivity runs differ by less than the convergence tolerance</td>
+<td>tighter <code>dabs</code>, <code>drel</code>, <code>curvat</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-yaml">In YAML<a class="headerlink" href="#in-yaml" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">    prop:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">      scheme:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">        model_type: bsbt</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">    numeric:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">      stop:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">        model_type: stopc</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">        npnts: 99.5</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">        mode:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="sd">          model_type: nonstat</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="sd">          mxitns: 3</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd">      dirimpl:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="sd">        cdd: 1.0</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="sd">    """</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">prop</span> <span class="o">=</span> <span class="n">PROP</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"prop"</span><span class="p">])</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">numeric</span> <span class="o">=</span> <span class="n">NUMERIC</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"numeric"</span><span class="p">])</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">numeric</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>PROP BSBT
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>NUMERIC STOPC npnts=99.5 NONSTATIONARY mxitns=3 DIRIMPL cdd=1.0
+</code></pre></div>
+<div class="admonition example">
+<p class="admonition-title">See it in the notebooks</p>
+<ul>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/05_model_settings/">5. Choosing model settings</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/physics/">Physics</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/numerics/">Numerics</a> (example)</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../physics/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Physics">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Physics
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../output/" class="md-footer__link md-footer__link--next" aria-label="Next: Output">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Output
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

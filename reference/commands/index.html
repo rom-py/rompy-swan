@@ -1,0 +1,3131 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Configure and run the SWAN spectral wave model from Python and YAML">
+      
+      
+      
+        <link rel="canonical" href="https://rom-py.github.io/rompy-swan/reference/commands/">
+      
+      
+        <link rel="prev" href="../types/">
+      
+      
+        <link rel="next" href="../../development/contributing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Command index - rompy-swan</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/rompy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#command-index" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <nav class="rompy-sites" aria-label="rompy documentation sites">
+  <div class="rompy-sites__inner md-grid"><a class="rompy-sites__link" href="https://rom-py.github.io/rompy/">rompy</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-xbeach/">XBeach</a><a class="rompy-sites__link rompy-sites__link--active" href="https://rom-py.github.io/rompy-swan/" aria-current="true">SWAN</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-schism/">SCHISM</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-notebooks/">Notebooks</a>
+  </div>
+</nav>
+  
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="rompy-swan" class="md-header__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rompy-swan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Command index
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="rompy-swan" class="md-nav__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    rompy-swan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How rompy-swan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/computational-grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/input-grids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stationary and nonstationary runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running SWAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/hotstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotstart and chained runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and boundary interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../startup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inpgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lockup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lockup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subcomponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--computational-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computational grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--input-grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--boundary-and-initial-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundary and initial conditions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--physics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--numerics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--lockup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lockup
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/rom-py/rompy-swan/blob/main/HISTORY.rst" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--computational-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computational grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--input-grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--boundary-and-initial-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundary and initial conditions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--physics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--numerics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Numerics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exec-21--lockup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lockup
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="command-index">Command index<a class="headerlink" href="#command-index" title="Permanent link">&para;</a></h1>
+<p>Every SWAN command rompy-swan can write, and the component that writes it, by section of the command file. The index is generated from the code when the docs are built. The <a href="https://swanmodel.sourceforge.io/online_doc/swanuse/swanuse.html">SWAN user manual</a> describes each command in full.</p>
+<p><h2 id="exec-21--startup">Startup<a class="headerlink" href="#exec-21--startup" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.startup</code>. See the <a href="startup.md">startup reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COORDINATES</code></td>
+<td><a class="autorefs autorefs-internal" title="            COORDINATES
+
+
+  
+      pydantic-model
+  " href="../startup/#rompy_swan.components.startup.COORDINATES"><code>COORDINATES</code></a></td>
+<td>SWAN Coordinates</td>
+</tr>
+<tr>
+<td><code>MODE</code></td>
+<td><a class="autorefs autorefs-internal" title="            MODE
+
+
+  
+      pydantic-model
+  " href="../startup/#rompy_swan.components.startup.MODE"><code>MODE</code></a></td>
+<td>SWAN Mode</td>
+</tr>
+<tr>
+<td><code>PROJECT</code></td>
+<td><a class="autorefs autorefs-internal" title="            PROJECT
+
+
+  
+      pydantic-model
+  " href="../startup/#rompy_swan.components.startup.PROJECT"><code>PROJECT</code></a></td>
+<td>SWAN Project</td>
+</tr>
+<tr>
+<td><code>SET</code></td>
+<td><a class="autorefs autorefs-internal" title="            SET
+
+
+  
+      pydantic-model
+  " href="../startup/#rompy_swan.components.startup.SET"><code>SET</code></a></td>
+<td>SWAN setting commands</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--computational-grid">Computational grid<a class="headerlink" href="#exec-21--computational-grid" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.cgrid</code>. See the <a href="cgrid.md">computational grid reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            CGRID
+
+
+  
+      pydantic-model
+  " href="../cgrid/#rompy_swan.components.cgrid.CGRID"><code>CGRID</code></a></td>
+<td>SWAN computational grid abstract component</td>
+</tr>
+<tr>
+<td><code>CGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            CURVILINEAR
+
+
+  
+      pydantic-model
+  " href="../cgrid/#rompy_swan.components.cgrid.CURVILINEAR"><code>CURVILINEAR</code></a></td>
+<td>SWAN curvilinear computational grid</td>
+</tr>
+<tr>
+<td><code>CGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            REGULAR
+
+
+  
+      pydantic-model
+  " href="../cgrid/#rompy_swan.components.cgrid.REGULAR"><code>REGULAR</code></a></td>
+<td>SWAN regular computational grid</td>
+</tr>
+<tr>
+<td><code>CGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            UNSTRUCTURED
+
+
+  
+      pydantic-model
+  " href="../cgrid/#rompy_swan.components.cgrid.UNSTRUCTURED"><code>UNSTRUCTURED</code></a></td>
+<td>SWAN unstructured computational grid</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--input-grids">Input grids<a class="headerlink" href="#exec-21--input-grids" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.inpgrid</code> and <code>SwanConfig.forcing</code>. See the <a href="inpgrid.md">input grids reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            ICE
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.ICE"><code>ICE</code></a></td>
+<td>Constant wind input field</td>
+</tr>
+<tr>
+<td><code>INPGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            CURVILINEAR
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.CURVILINEAR"><code>CURVILINEAR</code></a></td>
+<td>SWAN curvilinear input grid</td>
+</tr>
+<tr>
+<td><code>INPGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            INPGRID
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.INPGRID"><code>INPGRID</code></a></td>
+<td>SWAN input grid</td>
+</tr>
+<tr>
+<td><code>INPGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            REGULAR
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.REGULAR"><code>REGULAR</code></a></td>
+<td>SWAN regular input grid</td>
+</tr>
+<tr>
+<td><code>INPGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            UNSTRUCTURED
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.UNSTRUCTURED"><code>UNSTRUCTURED</code></a></td>
+<td>SWAN unstructured input grid</td>
+</tr>
+<tr>
+<td><code>WIND</code></td>
+<td><a class="autorefs autorefs-internal" title="            WIND
+
+
+  
+      pydantic-model
+  " href="../inpgrid/#rompy_swan.components.inpgrid.WIND"><code>WIND</code></a></td>
+<td>Constant wind input field</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--boundary-and-initial-conditions">Boundary and initial conditions<a class="headerlink" href="#exec-21--boundary-and-initial-conditions" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.boundary</code> and <code>SwanConfig.initial</code>. See the <a href="boundary.md">boundary and initial conditions reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOUNDNEST1</code></td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDNEST1
+
+
+  
+      pydantic-model
+  " href="../boundary/#rompy_swan.components.boundary.BOUNDNEST1"><code>BOUNDNEST1</code></a></td>
+<td>Boundary spectra from a coarser SWAN nest</td>
+</tr>
+<tr>
+<td><code>BOUNDNEST2</code></td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDNEST2
+
+
+  
+      pydantic-model
+  " href="../boundary/#rompy_swan.components.boundary.BOUNDNEST2"><code>BOUNDNEST2</code></a></td>
+<td>Boundary spectra from WAM</td>
+</tr>
+<tr>
+<td><code>BOUNDNEST3</code></td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDNEST3
+
+
+  
+      pydantic-model
+  " href="../boundary/#rompy_swan.components.boundary.BOUNDNEST3"><code>BOUNDNEST3</code></a></td>
+<td>Boundary spectra from WAVEWATCHIII</td>
+</tr>
+<tr>
+<td><code>BOUNDSPEC</code></td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDSPEC
+
+
+  
+      pydantic-model
+  " href="../boundary/#rompy_swan.components.boundary.BOUNDSPEC"><code>BOUNDSPEC</code></a></td>
+<td>Boundary along sides or segment</td>
+</tr>
+<tr>
+<td><code>INITIAL</code></td>
+<td><a class="autorefs autorefs-internal" title="            INITIAL
+
+
+  
+      pydantic-model
+  " href="../boundary/#rompy_swan.components.boundary.INITIAL"><code>INITIAL</code></a></td>
+<td>Initial conditions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--physics">Physics<a class="headerlink" href="#exec-21--physics" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.physics</code>. See the <a href="physics.md">physics reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BRAGG</code></td>
+<td><a class="autorefs autorefs-internal" title="            BRAGG
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.BRAGG"><code>BRAGG</code></a></td>
+<td>Bragg scattering</td>
+</tr>
+<tr>
+<td><code>BRAGG</code></td>
+<td><a class="autorefs autorefs-internal" title="            BRAGG_FILE
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.BRAGG_FILE"><code>BRAGG_FILE</code></a></td>
+<td>Bragg scattering with bottom spectrum from file</td>
+</tr>
+<tr>
+<td><code>BRAGG</code></td>
+<td><a class="autorefs autorefs-internal" title="            BRAGG_FT
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.BRAGG_FT"><code>BRAGG_FT</code></a></td>
+<td>Bragg scattering with bottom spectrum computed from FFT</td>
+</tr>
+<tr>
+<td><code>BREAKING</code></td>
+<td><a class="autorefs autorefs-internal" title="            BREAKING_BKD
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.BREAKING_BKD"><code>BREAKING_BKD</code></a></td>
+<td>Variable wave breaking index</td>
+</tr>
+<tr>
+<td><code>BREAKING</code></td>
+<td><a class="autorefs autorefs-internal" title="            BREAKING_CONSTANT
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.BREAKING_CONSTANT"><code>BREAKING_CONSTANT</code></a></td>
+<td>Constant wave breaking index</td>
+</tr>
+<tr>
+<td><code>DIFFRACTION</code></td>
+<td><a class="autorefs autorefs-internal" title="            DIFFRACTION
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.DIFFRACTION"><code>DIFFRACTION</code></a></td>
+<td>Wave diffraction</td>
+</tr>
+<tr>
+<td><code>FRICTION</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_COLLINS
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.FRICTION_COLLINS"><code>FRICTION_COLLINS</code></a></td>
+<td>Collins (1972) friction</td>
+</tr>
+<tr>
+<td><code>FRICTION</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_JONSWAP
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.FRICTION_JONSWAP"><code>FRICTION_JONSWAP</code></a></td>
+<td>Hasselmann et al. (1973) Jonswap friction</td>
+</tr>
+<tr>
+<td><code>FRICTION</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_MADSEN
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.FRICTION_MADSEN"><code>FRICTION_MADSEN</code></a></td>
+<td>Madsen et al (1988) friction</td>
+</tr>
+<tr>
+<td><code>FRICTION</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_RIPPLES
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.FRICTION_RIPPLES"><code>FRICTION_RIPPLES</code></a></td>
+<td>Smith et al. (2011) Ripples friction</td>
+</tr>
+<tr>
+<td><code>GEN1</code></td>
+<td><a class="autorefs autorefs-internal" title="            GEN1
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.GEN1"><code>GEN1</code></a></td>
+<td>First generation source terms GEN1</td>
+</tr>
+<tr>
+<td><code>GEN2</code></td>
+<td><a class="autorefs autorefs-internal" title="            GEN2
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.GEN2"><code>GEN2</code></a></td>
+<td>Second generation source terms GEN2</td>
+</tr>
+<tr>
+<td><code>GEN3</code></td>
+<td><a class="autorefs autorefs-internal" title="            GEN3
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.GEN3"><code>GEN3</code></a></td>
+<td>Third generation source terms GEN3</td>
+</tr>
+<tr>
+<td><code>LIMITER</code></td>
+<td><a class="autorefs autorefs-internal" title="            LIMITER
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.LIMITER"><code>LIMITER</code></a></td>
+<td>Physics limiter</td>
+</tr>
+<tr>
+<td><code>MUD</code></td>
+<td><a class="autorefs autorefs-internal" title="            MUD
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.MUD"><code>MUD</code></a></td>
+<td>Mud dumping</td>
+</tr>
+<tr>
+<td><code>NEGATINP</code></td>
+<td><a class="autorefs autorefs-internal" title="            NEGATINP
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.NEGATINP"><code>NEGATINP</code></a></td>
+<td>Negative wind input</td>
+</tr>
+<tr>
+<td><code>OBSTACLE</code></td>
+<td><a class="autorefs autorefs-internal" title="            OBSTACLE
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.OBSTACLE"><code>OBSTACLE</code></a></td>
+<td>Subgrid obstacle</td>
+</tr>
+<tr>
+<td><code>OBSTACLE</code></td>
+<td><a class="autorefs autorefs-internal" title="            OBSTACLES
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.OBSTACLES"><code>OBSTACLES</code></a></td>
+<td>List of swan obstacles</td>
+</tr>
+<tr>
+<td><code>OBSTACLE</code></td>
+<td><a class="autorefs autorefs-internal" title="            OBSTACLE_FIG
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.OBSTACLE_FIG"><code>OBSTACLE_FIG</code></a></td>
+<td>Obstacle for free infragravity radiation</td>
+</tr>
+<tr>
+<td><code>OFF</code></td>
+<td><a class="autorefs autorefs-internal" title="            OFF
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.OFF"><code>OFF</code></a></td>
+<td>Deactivate physics commands</td>
+</tr>
+<tr>
+<td><code>OFF</code></td>
+<td><a class="autorefs autorefs-internal" title="            OFFS
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.OFFS"><code>OFFS</code></a></td>
+<td>Deactivate multiple physics commands</td>
+</tr>
+<tr>
+<td><code>QUADRUPL</code></td>
+<td><a class="autorefs autorefs-internal" title="            QUADRUPL
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.QUADRUPL"><code>QUADRUPL</code></a></td>
+<td>Nonlinear quadruplet wave interactions</td>
+</tr>
+<tr>
+<td><code>SCAT</code></td>
+<td><a class="autorefs autorefs-internal" title="            SCAT
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SCAT"><code>SCAT</code></a></td>
+<td>Scattering</td>
+</tr>
+<tr>
+<td><code>SETUP</code></td>
+<td><a class="autorefs autorefs-internal" title="            SETUP
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SETUP"><code>SETUP</code></a></td>
+<td>Wave setup</td>
+</tr>
+<tr>
+<td><code>SICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SICE"><code>SICE</code></a></td>
+<td>Sea ice dissipation</td>
+</tr>
+<tr>
+<td><code>SICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE_D15
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SICE_D15"><code>SICE_D15</code></a></td>
+<td>Sea ice dissipation based on the method of Doble et al. (2015)</td>
+</tr>
+<tr>
+<td><code>SICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE_M18
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SICE_M18"><code>SICE_M18</code></a></td>
+<td>Sea ice dissipation based on the method of Meylan et al. (2018)</td>
+</tr>
+<tr>
+<td><code>SICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE_R19
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SICE_R19"><code>SICE_R19</code></a></td>
+<td>Sea ice dissipation based on the method of Rogers et al (2019)</td>
+</tr>
+<tr>
+<td><code>SICE</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE_R21B
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SICE_R21B"><code>SICE_R21B</code></a></td>
+<td>Sea ice dissipation based on the method of Rogers et al. (2021)</td>
+</tr>
+<tr>
+<td><code>SSWELL</code></td>
+<td><a class="autorefs autorefs-internal" title="            SSWELL_ARDHUIN
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SSWELL_ARDHUIN"><code>SSWELL_ARDHUIN</code></a></td>
+<td>Nonbreaking dissipation of Ardhuin et al. (2010)</td>
+</tr>
+<tr>
+<td><code>SSWELL</code></td>
+<td><a class="autorefs autorefs-internal" title="            SSWELL_ROGERS
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SSWELL_ROGERS"><code>SSWELL_ROGERS</code></a></td>
+<td>Nonbreaking dissipation of Rogers et al. (2012)</td>
+</tr>
+<tr>
+<td><code>SSWELL</code></td>
+<td><a class="autorefs autorefs-internal" title="            SSWELL_ZIEGER
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SSWELL_ZIEGER"><code>SSWELL_ZIEGER</code></a></td>
+<td>Nonbreaking dissipation of Zieger et al. (2015)</td>
+</tr>
+<tr>
+<td><code>SURFBEAT</code></td>
+<td><a class="autorefs autorefs-internal" title="            SURFBEAT
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.SURFBEAT"><code>SURFBEAT</code></a></td>
+<td>Surfbeat</td>
+</tr>
+<tr>
+<td><code>TRIAD</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRIAD
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.TRIAD"><code>TRIAD</code></a></td>
+<td>Wave triad interactions</td>
+</tr>
+<tr>
+<td><code>TRIAD</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_DCTA
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.TRIAD_DCTA"><code>TRIAD_DCTA</code></a></td>
+<td>Triad interactions with the DCTA method of Booij et al. (2009)</td>
+</tr>
+<tr>
+<td><code>TRIAD</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_LTA
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.TRIAD_LTA"><code>TRIAD_LTA</code></a></td>
+<td>Triad interactions with the LTA method of Eldeberky (1996)</td>
+</tr>
+<tr>
+<td><code>TRIAD</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_SPB
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.TRIAD_SPB"><code>TRIAD_SPB</code></a></td>
+<td>Triad interactions with the SPB method of Becq-Girard et al. (1999)</td>
+</tr>
+<tr>
+<td><code>TURBULENCE</code></td>
+<td><a class="autorefs autorefs-internal" title="            TURBULENCE
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.TURBULENCE"><code>TURBULENCE</code></a></td>
+<td>Turbulent viscosity</td>
+</tr>
+<tr>
+<td><code>VEGETATION</code></td>
+<td><a class="autorefs autorefs-internal" title="            VEGETATION
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.VEGETATION"><code>VEGETATION</code></a></td>
+<td>Vegetation dumping</td>
+</tr>
+<tr>
+<td><code>WCAPPING</code></td>
+<td><a class="autorefs autorefs-internal" title="            WCAPPING_AB
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.WCAPPING_AB"><code>WCAPPING_AB</code></a></td>
+<td>Whitecapping according to Alves and Banner (2003)</td>
+</tr>
+<tr>
+<td><code>WCAPPING</code></td>
+<td><a class="autorefs autorefs-internal" title="            WCAPPING_KOMEN
+
+
+  
+      pydantic-model
+  " href="../physics/#rompy_swan.components.physics.WCAPPING_KOMEN"><code>WCAPPING_KOMEN</code></a></td>
+<td>Whitecapping according to Komen (1984)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--numerics">Numerics<a class="headerlink" href="#exec-21--numerics" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.prop</code> and <code>SwanConfig.numeric</code>. See the <a href="numerics.md">numerics reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NUMeric</code></td>
+<td><a class="autorefs autorefs-internal" title="            NUMERIC
+
+
+  
+      pydantic-model
+  " href="../numerics/#rompy_swan.components.numerics.NUMERIC"><code>NUMERIC</code></a></td>
+<td>Numerical properties</td>
+</tr>
+<tr>
+<td><code>PROP</code></td>
+<td><a class="autorefs autorefs-internal" title="            PROP
+
+
+  
+      pydantic-model
+  " href="../numerics/#rompy_swan.components.numerics.PROP"><code>PROP</code></a></td>
+<td>Propagation scheme</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--output">Output<a class="headerlink" href="#exec-21--output" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.output</code>. See the <a href="output.md">output reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLOCK</code></td>
+<td><a class="autorefs autorefs-internal" title="            BLOCK
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.BLOCK"><code>BLOCK</code></a></td>
+<td>Write spatial distributions</td>
+</tr>
+<tr>
+<td><code>BLOCK</code></td>
+<td><a class="autorefs autorefs-internal" title="            BLOCKS
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.BLOCKS"><code>BLOCKS</code></a></td>
+<td>Write multiple spatial distributions</td>
+</tr>
+<tr>
+<td><code>CURVE</code></td>
+<td><a class="autorefs autorefs-internal" title="            CURVE
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.CURVE"><code>CURVE</code></a></td>
+<td>Output locations along a curve</td>
+</tr>
+<tr>
+<td><code>CURVE</code></td>
+<td><a class="autorefs autorefs-internal" title="            CURVES
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.CURVES"><code>CURVES</code></a></td>
+<td>Output locations along multiple curves</td>
+</tr>
+<tr>
+<td><code>FRAME</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRAME
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.FRAME"><code>FRAME</code></a></td>
+<td>Output locations on a regular grid</td>
+</tr>
+<tr>
+<td><code>GROUP</code></td>
+<td><a class="autorefs autorefs-internal" title="            GROUP
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.GROUP"><code>GROUP</code></a></td>
+<td>Output locations on subset of a grid</td>
+</tr>
+<tr>
+<td><code>ISOLINE</code></td>
+<td><a class="autorefs autorefs-internal" title="            ISOLINE
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.ISOLINE"><code>ISOLINE</code></a></td>
+<td>Output locations along a depth contour</td>
+</tr>
+<tr>
+<td><code>NESTOUT</code></td>
+<td><a class="autorefs autorefs-internal" title="            NESTOUT
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.NESTOUT"><code>NESTOUT</code></a></td>
+<td>Write to 2D boundary spectra</td>
+</tr>
+<tr>
+<td><code>NGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            NEST
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.NEST"><code>NEST</code></a></td>
+<td>Coupled NGRID and NESTOUT component for nested runs</td>
+</tr>
+<tr>
+<td><code>NGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            NGRID
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.NGRID"><code>NGRID</code></a></td>
+<td>Output locations for a nested grid</td>
+</tr>
+<tr>
+<td><code>NGRID</code></td>
+<td><a class="autorefs autorefs-internal" title="            NGRID_UNSTRUCTURED
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.NGRID_UNSTRUCTURED"><code>NGRID_UNSTRUCTURED</code></a></td>
+<td>Output locations for a nested grid</td>
+</tr>
+<tr>
+<td><code>OUTPUT</code></td>
+<td><a class="autorefs autorefs-internal" title="            OUTPUT_OPTIONS
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.OUTPUT_OPTIONS"><code>OUTPUT_OPTIONS</code></a></td>
+<td>Set format of output</td>
+</tr>
+<tr>
+<td><code>POINTS</code></td>
+<td><a class="autorefs autorefs-internal" title="            POINTS
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.POINTS"><code>POINTS</code></a></td>
+<td>Isolated output locations</td>
+</tr>
+<tr>
+<td><code>POINTS</code></td>
+<td><a class="autorefs autorefs-internal" title="            POINTS_FILE
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.POINTS_FILE"><code>POINTS_FILE</code></a></td>
+<td>Isolated output locations</td>
+</tr>
+<tr>
+<td><code>QUANTITY</code></td>
+<td><a class="autorefs autorefs-internal" title="            QUANTITIES
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.QUANTITIES"><code>QUANTITIES</code></a></td>
+<td>Define output settings for multiple output</td>
+</tr>
+<tr>
+<td><code>QUANTITY</code></td>
+<td><a class="autorefs autorefs-internal" title="            QUANTITY
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.QUANTITY"><code>QUANTITY</code></a></td>
+<td>Define output settings</td>
+</tr>
+<tr>
+<td><code>RAY</code></td>
+<td><a class="autorefs autorefs-internal" title="            RAY
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.RAY"><code>RAY</code></a></td>
+<td>Output locations along a depth contour</td>
+</tr>
+<tr>
+<td><code>SPECOUT</code></td>
+<td><a class="autorefs autorefs-internal" title="            SPECOUT
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.SPECOUT"><code>SPECOUT</code></a></td>
+<td>Write to data file the wave spectra</td>
+</tr>
+<tr>
+<td><code>TABLE</code></td>
+<td><a class="autorefs autorefs-internal" title="            TABLE
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.TABLE"><code>TABLE</code></a></td>
+<td>Write spatial distributions</td>
+</tr>
+<tr>
+<td><code>TEST</code></td>
+<td><a class="autorefs autorefs-internal" title="            TEST
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.TEST"><code>TEST</code></a></td>
+<td>Write intermediate results</td>
+</tr>
+<tr>
+<td><code>{MODEL_TYPE}</code></td>
+<td><a class="autorefs autorefs-internal" title="            BaseLocation
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.BaseLocation"><code>BaseLocation</code></a></td>
+<td>Base class for SWAN output locations</td>
+</tr>
+<tr>
+<td><code>{MODEL_TYPE}</code></td>
+<td><a class="autorefs autorefs-internal" title="            BaseWrite
+
+
+  
+      pydantic-model
+  " href="../output/#rompy_swan.components.output.BaseWrite"><code>BaseWrite</code></a></td>
+<td>Base class for SWAN output writing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exec-21--lockup">Lockup<a class="headerlink" href="#exec-21--lockup" title="Permanent link">&para;</a></h2>
+<p>Set in <code>SwanConfig.lockup</code>. See the <a href="lockup.md">lockup reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>SWAN command</th>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COMPUTE</code></td>
+<td><a class="autorefs autorefs-internal" title="            COMPUTE
+
+
+  
+      pydantic-model
+  " href="../lockup/#rompy_swan.components.lockup.COMPUTE"><code>COMPUTE</code></a></td>
+<td>Single SWAN computation in stationary mode</td>
+</tr>
+<tr>
+<td><code>COMPUTE</code></td>
+<td><a class="autorefs autorefs-internal" title="            COMPUTE_NONSTAT
+
+
+  
+      pydantic-model
+  " href="../lockup/#rompy_swan.components.lockup.COMPUTE_NONSTAT"><code>COMPUTE_NONSTAT</code></a></td>
+<td>Multiple SWAN nonstationary computations</td>
+</tr>
+<tr>
+<td><code>COMPUTE</code></td>
+<td><a class="autorefs autorefs-internal" title="            COMPUTE_STAT
+
+
+  
+      pydantic-model
+  " href="../lockup/#rompy_swan.components.lockup.COMPUTE_STAT"><code>COMPUTE_STAT</code></a></td>
+<td>Multiple SWAN stationary computations</td>
+</tr>
+<tr>
+<td><code>HOTFILE</code></td>
+<td><a class="autorefs autorefs-internal" title="            HOTFILE
+
+
+  
+      pydantic-model
+  " href="../lockup/#rompy_swan.components.lockup.HOTFILE"><code>HOTFILE</code></a></td>
+<td>Write intermediate results</td>
+</tr>
+<tr>
+<td><code>STOP</code></td>
+<td><a class="autorefs autorefs-internal" title="            STOP
+
+
+  
+      pydantic-model
+  " href="../lockup/#rompy_swan.components.lockup.STOP"><code>STOP</code></a></td>
+<td>End of commands</td>
+</tr>
+</tbody>
+</table>
+</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../types/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Types">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Types
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../development/contributing/" class="md-footer__link md-footer__link--next" aria-label="Next: Contributing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Contributing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

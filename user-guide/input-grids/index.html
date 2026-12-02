@@ -1,0 +1,2679 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Configure and run the SWAN spectral wave model from Python and YAML">
+      
+      
+      
+        <link rel="canonical" href="https://rom-py.github.io/rompy-swan/user-guide/input-grids/">
+      
+      
+        <link rel="prev" href="../computational-grid/">
+      
+      
+        <link rel="next" href="../boundaries/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Input grids and forcing - rompy-swan</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/rompy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#input-grids-and-forcing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <nav class="rompy-sites" aria-label="rompy documentation sites">
+  <div class="rompy-sites__inner md-grid"><a class="rompy-sites__link" href="https://rom-py.github.io/rompy/">rompy</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-xbeach/">XBeach</a><a class="rompy-sites__link rompy-sites__link--active" href="https://rom-py.github.io/rompy-swan/" aria-current="true">SWAN</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-schism/">SCHISM</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-notebooks/">Notebooks</a>
+  </div>
+</nav>
+  
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="rompy-swan" class="md-header__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rompy-swan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Input grids and forcing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="rompy-swan" class="md-nav__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    rompy-swan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How rompy-swan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computational-grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-how-to-give-the-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing how to give the inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-grids-from-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input grids from data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Input grids from data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bathymetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bathymetry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wind-and-other-time-varying-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wind and other time-varying fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covering-the-computational-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covering the computational grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-input-grids-in-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the input grids in a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hand-written-input-grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand-written input grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constant-wind-and-ice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constant wind and ice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-it-in-the-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See it in the notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stationary and nonstationary runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running SWAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hotstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotstart and chained runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and boundary interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/startup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/inpgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lockup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lockup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/subcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subcomponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/rom-py/rompy-swan/blob/main/HISTORY.rst" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-how-to-give-the-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing how to give the inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-grids-from-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input grids from data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Input grids from data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bathymetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bathymetry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wind-and-other-time-varying-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wind and other time-varying fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covering-the-computational-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Covering the computational grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-input-grids-in-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the input grids in a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hand-written-input-grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand-written input grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constant-wind-and-ice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constant wind and ice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-it-in-the-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See it in the notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="input-grids-and-forcing">Input grids and forcing<a class="headerlink" href="#input-grids-and-forcing" title="Permanent link">&para;</a></h1>
+<p>SWAN reads bathymetry, water levels, currents, wind, bottom friction and other fields on their own <em>input grids</em>, which it interpolates onto the computational grid. Each input grid is declared with an <a href="https://swanmodel.sourceforge.io/online_doc/swanuse/swanuse.html"><code>INPGRID</code></a> command and read from a file with <code>READINP</code>. rompy-swan writes them in two ways: from data sources, with a <a class="autorefs autorefs-internal" title="            DataInterface
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.interface.DataInterface"><code>DataInterface</code></a> that also writes the files, or from files you prepare yourself, with <a class="autorefs autorefs-internal" title="            INPGRIDS
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.INPGRIDS"><code>INPGRIDS</code></a>. Wind and ice that are the same everywhere go in the <a class="autorefs autorefs-internal" title="            FORCING
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.FORCING"><code>FORCING</code></a> group. This page covers all three.</p>
+<p></p>
+<h2 id="choosing-how-to-give-the-inputs">Choosing how to give the inputs<a class="headerlink" href="#choosing-how-to-give-the-inputs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><a class="autorefs autorefs-internal" title="            DataInterface
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.interface.DataInterface"><code>DataInterface</code></a></th>
+<th><a class="autorefs autorefs-internal" title="            INPGRIDS
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.INPGRIDS"><code>INPGRIDS</code></a></th>
+<th><a class="autorefs autorefs-internal" title="            FORCING
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.FORCING"><code>FORCING</code></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field of <code>SwanConfig</code></td>
+<td><code>inpgrid</code></td>
+<td><code>inpgrid</code></td>
+<td><code>forcing</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td>datasets read by rompy sources</td>
+<td>files you provide</td>
+<td>constant values</td>
+</tr>
+<tr>
+<td>Writes the data files</td>
+<td>yes, cropped to the grid and run period</td>
+<td>no</td>
+<td>no files needed</td>
+</tr>
+<tr>
+<td>Computational grid</td>
+<td><code>REGULAR</code> only</td>
+<td>any</td>
+<td>any</td>
+</tr>
+<tr>
+<td>SWAN commands</td>
+<td><code>INPGRID</code> and <code>READINP</code></td>
+<td><code>INPGRID</code> and <code>READINP</code></td>
+<td><code>WIND</code>, <code>ICE</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>inpgrid</code> takes either a <code>DataInterface</code> or <code>INPGRIDS</code>, not both. <code>forcing</code> can be combined with either.</p>
+<h2 id="input-grids-from-data">Input grids from data<a class="headerlink" href="#input-grids-from-data" title="Permanent link">&para;</a></h2>
+<p>A <a class="autorefs autorefs-internal" title="            SwanDataGrid
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.data.SwanDataGrid"><code>SwanDataGrid</code></a> turns a dataset into one SWAN input grid. It builds on rompy's <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/data/#rompy.core.data.DataGrid"><code>DataGrid</code></a>, which reads the data and crops it; rompy-swan adds the SWAN settings:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>var</code></td>
+<td>The SWAN input grid: <code>bottom</code>, <code>wind</code>, <code>current</code>, <code>wlevel</code>, ... (<a href="#which-fields">below</a>)</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Where the data comes from: a rompy source such as <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/source/#rompy.core.source.SourceFile"><code>SourceFile</code></a> (any file xarray opens), <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/source/#rompy.core.source.SourceIntake"><code>SourceIntake</code></a> (a dataset in an intake catalogue) or <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/source/#rompy.core.source.SourceDatamesh"><code>SourceDatamesh</code></a></td>
+</tr>
+<tr>
+<td><code>z1</code>, <code>z2</code></td>
+<td>The variables in the dataset: <code>z1</code> for a scalar field, <code>z1</code> and <code>z2</code> for the x and y components of a vector field</td>
+</tr>
+<tr>
+<td><code>fac</code></td>
+<td>SWAN's multiplication factor, written in <code>READINP</code>: <code>fac=-1</code> turns elevations (positive up) into depths (positive down)</td>
+</tr>
+<tr>
+<td><code>coords</code></td>
+<td>The names of the x, y and time coordinates in the dataset; the default is <code>longitude</code>, <code>latitude</code> and <code>time</code></td>
+</tr>
+<tr>
+<td><code>buffer</code></td>
+<td>Extra distance around the computational grid when the data is cropped, in the grid's units</td>
+</tr>
+<tr>
+<td><code>time_buffer</code></td>
+<td>Extra source time steps before and after the run period, e.g. <code>[1, 1]</code></td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td>A rompy <a href="https://rom-py.github.io/rompy/reference/filters/"><code>Filter</code></a> applied when the data is opened: sort, subset, crop or rename</td>
+</tr>
+<tr>
+<td><code>crop_data</code></td>
+<td>Crop the data to the grid and the run period (default <code>True</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bathymetry">Bathymetry<a class="headerlink" href="#bathymetry" title="Permanent link">&para;</a></h3>
+<p>The bathymetry is the <code>bottom</code> input grid. This GEBCO file holds elevations in a variable <code>elevation</code>, with coordinates <code>lon</code> and <code>lat</code>. <code>get()</code> crops the data to the grid plus a 1° buffer, writes the data file and returns the commands:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.core.source</span><span class="w"> </span><span class="kn">import</span> <span class="n">SourceFile</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.core.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwanDataGrid</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwanGrid</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">grid</span> <span class="o">=</span> <span class="n">SwanGrid</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mf">110.0</span><span class="p">,</span> <span class="n">y0</span><span class="o">=-</span><span class="mf">36.0</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">period</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2023-01-01T00:00"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2023-01-01T12:00"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">bottom</span> <span class="o">=</span> <span class="n">SwanDataGrid</span><span class="p">(</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">var</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">source</span><span class="o">=</span><span class="n">SourceFile</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="s2">"tests/data/gebco-1deg.nc"</span><span class="p">),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">z1</span><span class="o">=</span><span class="s2">"elevation"</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">fac</span><span class="o">=-</span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"lon"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"lat"</span><span class="p">},</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">buffer</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">bottom</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>INPGRID BOTTOM REG 109.0 -37.0 0.0 8 9 1.0 1.0 EXC 99.0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>READINP BOTTOM -1.0 'bottom.grd' 3 FREE
+</code></pre></div>
+<p><code>INPGRID BOTTOM REG</code> gives the origin, rotation, number of meshes and spacing of the input grid, taken from the cropped data, and <code>EXC</code> the exception value that marks missing data. The data is written as it is, with <code>fac=-1</code> in <code>READINP</code>, so the exception value is multiplied by <code>fac</code> as SWAN expects (<code>-99</code> becomes <code>99</code>). The file <code>bottom.grd</code> holds one row per latitude, from south to north (<code>idla=3</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">OUT_DIR</span> <span class="o">/</span> <span class="s2">"bottom.grd"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">3</span><span class="p">]))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>-5348.61    -3942.40    -5122.04    -5405.70    -5455.90    -4971.66    -5126.98    -4718.88    -5152.25
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>-5694.48    -5180.11    -5253.99    -5462.44    -5518.86    -5440.73    -5311.04    -4526.46    -4171.14
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>-5461.66    -4734.91    -3274.57    -3168.11    -3735.44    -2564.35    -633.87 -53.65  50.94
+</code></pre></div>
+<p>After <code>get()</code>, the cropped data is also available as an xarray dataset, in <code>bottom.ds</code>, for plotting or checking.</p>
+<h3 id="wind-and-other-time-varying-fields">Wind and other time-varying fields<a class="headerlink" href="#wind-and-other-time-varying-fields" title="Permanent link">&para;</a></h3>
+<p>Wind is a vector, so it needs two variables: <code>z1</code> and <code>z2</code> are the eastward and northward components. Two details of this ERA5 file matter:</p>
+<ul>
+<li>its latitudes run north to south, and the <code>filter</code> sorts them so the data can be cropped;</li>
+<li>its 5° grid is coarse compared with the model, so a 5° <code>buffer</code> makes sure the wind covers the whole domain (see <a href="#covering-the-computational-grid">Covering the computational grid</a>).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wind</span> <span class="o">=</span> <span class="n">SwanDataGrid</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">var</span><span class="o">=</span><span class="s2">"wind"</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">source</span><span class="o">=</span><span class="n">SourceFile</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="s2">"tests/data/era5-20230101.nc"</span><span class="p">),</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">z1</span><span class="o">=</span><span class="s2">"u10"</span><span class="p">,</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">z2</span><span class="o">=</span><span class="s2">"v10"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">coords</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"longitude"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"latitude"</span><span class="p">},</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">filter</span><span class="o">=</span><span class="p">{</span><span class="s2">"sort"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"coords"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"latitude"</span><span class="p">]}},</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">buffer</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">wind</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>INPGRID WIND REG 105.0 -40.0 0.0 3 3 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>READINP WIND 1.0 'wind.grd' 3 0 1 0 FREE
+</code></pre></div>
+<p>Every input grid other than the bottom is written as a time series: <code>INPGRID</code> ends with <code>NONSTATION</code>, the first time and the interval between the data times, and the file holds, for each time, a line with the time followed by the <code>z1</code> rows and then the <code>z2</code> rows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">OUT_DIR</span> <span class="o">/</span> <span class="s2">"wind.grd"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">10</span><span class="p">]))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>20230101.000000
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>9.95 11.38 11.89 9.61
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>0.62 0.57 0.90 1.29
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>-4.33 -4.32 -4.39 -3.30
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>-5.61 -3.44 1.45 -4.00
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>4.63 2.69 0.54 0.36
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>4.40 5.90 6.91 5.53
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>7.60 8.01 5.32 4.82
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>8.28 10.17 6.43 1.77
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>20230101.060000
+</code></pre></div>
+<p>The times are those of the data, cropped to the run period: here the 6-hourly ERA5 times from 00:00 to 12:00. When the run starts between two data times, the first data time after the start would be the first one written, so add the previous time with <code>time_buffer</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">late_start</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2023-01-01T03:00"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2023-01-01T15:00"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"1h"</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span> <span class="n">time_buffer</span> <span class="ow">in</span> <span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">wind</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"time_buffer"</span><span class="p">:</span> <span class="n">time_buffer</span><span class="p">},</span> <span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">time_buffer</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">late_start</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[0, 0] INPGRID WIND REG 105.0 -40.0 0.0 3 3 5.0 5.0 EXC -99.0 NONSTATION 20230101.060000 6.00 HR
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[1, 1] INPGRID WIND REG 105.0 -40.0 0.0 3 3 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Time-varying inputs need nonstationary mode</p>
+<p>SWAN accepts no time information in stationary mode, its default, so a <code>DataInterface</code> with any input besides the bottom needs <code>MODE NONSTATIONARY</code> in <code>startup</code>. <code>SwanConfig</code> checks this (see <a href="#using-the-input-grids-in-a-model">below</a>). The computation can still be stationary: <code>COMPUTE_STAT</code> computes the wave field in equilibrium with the conditions at the start of the run period. <a href="../modes/">Stationary and nonstationary runs</a> explains the modes.</p>
+</div>
+<h3 id="which-fields">Which fields<a class="headerlink" href="#which-fields" title="Permanent link">&para;</a></h3>
+<p><code>var</code> takes one of SWAN's input grids:</p>
+<table>
+<thead>
+<tr>
+<th><code>var</code></th>
+<th>Field</th>
+<th>Variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bottom</code></td>
+<td>Bathymetry, depth positive down</td>
+<td><code>z1</code> (use <code>fac=-1</code> for elevations)</td>
+</tr>
+<tr>
+<td><code>wlevel</code></td>
+<td>Water level</td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>current</code></td>
+<td>Current velocity</td>
+<td><code>z1</code>, <code>z2</code>: x and y components</td>
+</tr>
+<tr>
+<td><code>vx</code>, <code>vy</code></td>
+<td>One component of the current</td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>wind</code></td>
+<td>Wind velocity at 10 m</td>
+<td><code>z1</code>, <code>z2</code>: x and y components</td>
+</tr>
+<tr>
+<td><code>wx</code>, <code>wy</code></td>
+<td>One component of the wind</td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>friction</code></td>
+<td>Bottom friction coefficient, for <code>FRICTION</code></td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>nplants</code></td>
+<td>Vegetation density, for <code>VEGETATION</code></td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>turbvisc</code></td>
+<td>Turbulent viscosity, for <code>TURBULENCE</code></td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>mudlayer</code></td>
+<td>Mud layer thickness, for <code>MUD</code></td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>aice</code>, <code>hice</code></td>
+<td>Sea ice concentration and thickness, for <code>SICE</code></td>
+<td><code>z1</code></td>
+</tr>
+<tr>
+<td><code>hss</code>, <code>tss</code></td>
+<td>Sea-swell height and period, for <code>SURFBEAT</code></td>
+<td><code>z1</code></td>
+</tr>
+</tbody>
+</table>
+<p>In spherical coordinates, x and y are east and north, as in most datasets.</p>
+<p>As noted above, every field except <code>bottom</code> is written as a time series, and its file needs at least two times. This also applies to fields that do not change, such as a friction map: the dataset needs a time coordinate and at least two times within the run period (for example the same field at the start and end of the run). A dataset without a time coordinate fails when the file is written. For a constant field, writing the input grid by hand (<a href="#hand-written-input-grids">below</a>) is an alternative.</p>
+<h3 id="covering-the-computational-grid">Covering the computational grid<a class="headerlink" href="#covering-the-computational-grid" title="Permanent link">&para;</a></h3>
+<p>The data is cropped to the bounding box of the computational grid plus <code>buffer</code>, and only data points inside that box are kept. With data coarser than the model, the points inside may not reach the edges of the grid. Here the computational grid spans 110–116°E and 36–29°S, but without a large enough buffer the 5° wind keeps only the points at 110–115°E and 35–30°S:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"grid:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">bbox</span><span class="p">()])</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">for</span> <span class="n">buffer</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">):</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">wind</span><span class="o">.</span><span class="n">model_copy</span><span class="p">(</span><span class="n">update</span><span class="o">=</span><span class="p">{</span><span class="s2">"buffer"</span><span class="p">:</span> <span class="n">buffer</span><span class="p">},</span> <span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"buffer=</span><span class="si">{</span><span class="n">buffer</span><span class="si">}</span><span class="s2">:"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>grid: [110.0, -36.0, 116.0, -29.0]
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>buffer=0.0: INPGRID WIND REG 110.0 -35.0 0.0 1 1 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>buffer=2.0: INPGRID WIND REG 110.0 -35.0 0.0 1 1 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>buffer=5.0: INPGRID WIND REG 105.0 -40.0 0.0 3 3 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+</code></pre></div>
+<p>Make each input grid cover the whole computational grid, so that SWAN has the field everywhere: use a buffer of at least one data spacing. When the crop keeps fewer than two points along an axis, <code>get()</code> stops with an error that suggests a larger buffer.</p>
+<h3 id="using-the-input-grids-in-a-model">Using the input grids in a model<a class="headerlink" href="#using-the-input-grids-in-a-model" title="Permanent link">&para;</a></h3>
+<p>A <a class="autorefs autorefs-internal" title="            DataInterface
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.interface.DataInterface"><code>DataInterface</code></a> groups the input grids of a model: the <code>bottom</code> and a list of other <code>input</code> grids, each with a different <code>var</code>. In stationary mode, the default, only the bottom is accepted:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.cgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">REGULAR</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwanConfig</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataInterface</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPECTRUM</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">cgrid</span> <span class="o">=</span> <span class="n">REGULAR</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">component</span><span class="p">,</span> <span class="n">spectrum</span><span class="o">=</span><span class="n">SPECTRUM</span><span class="p">(</span><span class="n">mdc</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">flow</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">fhigh</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">inpgrid</span> <span class="o">=</span> <span class="n">DataInterface</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">,</span> <span class="nb">input</span><span class="o">=</span><span class="p">[</span><span class="n">wind</span><span class="p">])</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">SwanConfig</span><span class="p">(</span><span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span> <span class="n">inpgrid</span><span class="o">=</span><span class="n">inpgrid</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Value error, SWAN does not accept time information, used by the wind input, in stationary mode (MODE STATIONARY is the default). Set startup.mode=MODE(kind='nonstationary') for computations at given times (COMPUTE_STAT or COMPUTE_NONSTAT) and time-varying inputs.
+</code></pre></div>
+<p>With <code>MODE NONSTATIONARY</code>, the interface writes its files and commands when the workspace is generated:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCKUP</span><span class="p">,</span> <span class="n">PHYSICS</span><span class="p">,</span> <span class="n">STARTUP</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.lockup</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPUTE_NONSTAT</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">GEN3</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.startup</span><span class="w"> </span><span class="kn">import</span> <span class="n">COORDINATES</span><span class="p">,</span> <span class="n">MODE</span><span class="p">,</span> <span class="n">SET</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.startup</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPHERICAL</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">config</span> <span class="o">=</span> <span class="n">SwanConfig</span><span class="p">(</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">startup</span><span class="o">=</span><span class="n">STARTUP</span><span class="p">(</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="nb">set</span><span class="o">=</span><span class="n">SET</span><span class="p">(</span><span class="n">direction_convention</span><span class="o">=</span><span class="s2">"nautical"</span><span class="p">),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        <span class="n">mode</span><span class="o">=</span><span class="n">MODE</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"nonstationary"</span><span class="p">),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        <span class="n">coordinates</span><span class="o">=</span><span class="n">COORDINATES</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">SPHERICAL</span><span class="p">()),</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="p">),</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">inpgrid</span><span class="o">=</span><span class="n">inpgrid</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">physics</span><span class="o">=</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">()),</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">lockup</span><span class="o">=</span><span class="n">LOCKUP</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="n">COMPUTE_NONSTAT</span><span class="p">()),</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">)</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">modelrun</span> <span class="o">=</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="s2">"wind_sea"</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">workspace</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">modelrun</span><span class="p">())</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">workspace</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">input_file</span> <span class="o">=</span> <span class="p">(</span><span class="n">workspace</span> <span class="o">/</span> <span class="s2">"INPUT"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">input_file</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"INPGRID"</span><span class="p">,</span> <span class="s2">"READINP"</span><span class="p">))))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['INPUT', 'bottom.grd', 'wind.grd']
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>INPGRID BOTTOM REG 109.0 -37.0 0.0 8 9 1.0 1.0 EXC 99.0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>READINP BOTTOM -1.0 'bottom.grd' 3 FREE
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>INPGRID WIND REG 105.0 -40.0 0.0 3 3 5.0 5.0 EXC -99.0 NONSTATION 20230101.000000 6.00 HR
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>READINP WIND 1.0 'wind.grd' 3 0 1 0 FREE
+</code></pre></div>
+<p>The input grid files are named after <code>var</code> (<code>bottom.grd</code>, <code>wind.grd</code>, ...). The <code>DataInterface</code> uses the computational grid of the <code>SwanConfig</code> to crop the data and the period of the <code>ModelRun</code> to select the times, so the same configuration can be generated for another period without changes.</p>
+<h2 id="hand-written-input-grids">Hand-written input grids<a class="headerlink" href="#hand-written-input-grids" title="Permanent link">&para;</a></h2>
+<p>When you prepare the input files yourself, or use a curvilinear or unstructured computational grid, describe each file with an <code>inpgrid</code> component: <a class="autorefs autorefs-internal" title="            REGULAR
+
+
+  
+      pydantic-model
+  " href="../../reference/inpgrid/#rompy_swan.components.inpgrid.REGULAR"><code>REGULAR</code></a>, <a class="autorefs autorefs-internal" title="            CURVILINEAR
+
+
+  
+      pydantic-model
+  " href="../../reference/inpgrid/#rompy_swan.components.inpgrid.CURVILINEAR"><code>CURVILINEAR</code></a> or <a class="autorefs autorefs-internal" title="            UNSTRUCTURED
+
+
+  
+      pydantic-model
+  " href="../../reference/inpgrid/#rompy_swan.components.inpgrid.UNSTRUCTURED"><code>UNSTRUCTURED</code></a>, each with a <a class="autorefs autorefs-internal" title="            READINP
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.readgrid.READINP"><code>READINP</code></a> that says how to read the file. <a class="autorefs autorefs-internal" title="            INPGRIDS
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.INPGRIDS"><code>INPGRIDS</code></a> groups them. rompy-swan writes the commands but does not create, copy or check the files, which must be in the workspace when SWAN runs.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">INPGRIDS</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.inpgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">REGULAR</span> <span class="k">as</span> <span class="n">INPGRID_REGULAR</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.readgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">READINP</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">inpgrids</span> <span class="o">=</span> <span class="n">INPGRIDS</span><span class="p">(</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">inpgrids</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">INPGRID_REGULAR</span><span class="p">(</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>            <span class="n">grid_type</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            <span class="n">xpinp</span><span class="o">=</span><span class="mf">109.0</span><span class="p">,</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>            <span class="n">ypinp</span><span class="o">=-</span><span class="mf">37.0</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="n">alpinp</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            <span class="n">mxinp</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>            <span class="n">myinp</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>            <span class="n">dxinp</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>            <span class="n">dyinp</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>            <span class="n">excval</span><span class="o">=-</span><span class="mf">99.0</span><span class="p">,</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>            <span class="n">readinp</span><span class="o">=</span><span class="n">READINP</span><span class="p">(</span><span class="n">fname1</span><span class="o">=</span><span class="s2">"my_bathymetry.bot"</span><span class="p">,</span> <span class="n">fac</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">idla</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="p">),</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>        <span class="n">INPGRID_REGULAR</span><span class="p">(</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>            <span class="n">grid_type</span><span class="o">=</span><span class="s2">"current"</span><span class="p">,</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>            <span class="n">xpinp</span><span class="o">=</span><span class="mf">109.0</span><span class="p">,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>            <span class="n">ypinp</span><span class="o">=-</span><span class="mf">37.0</span><span class="p">,</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>            <span class="n">alpinp</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>            <span class="n">mxinp</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>            <span class="n">myinp</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>            <span class="n">dxinp</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>            <span class="n">dyinp</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>            <span class="n">readinp</span><span class="o">=</span><span class="n">READINP</span><span class="p">(</span><span class="n">fname1</span><span class="o">=</span><span class="s2">"currents.txt"</span><span class="p">),</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>            <span class="n">nonstationary</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>                <span class="s2">"tbeg"</span><span class="p">:</span> <span class="s2">"2023-01-01T00:00"</span><span class="p">,</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>                <span class="s2">"tend"</span><span class="p">:</span> <span class="s2">"2023-01-02T00:00"</span><span class="p">,</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>                <span class="s2">"delt"</span><span class="p">:</span> <span class="s2">"PT1H"</span><span class="p">,</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>                <span class="s2">"dfmt"</span><span class="p">:</span> <span class="s2">"hr"</span><span class="p">,</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>            <span class="p">},</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="p">),</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="p">]</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="p">)</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="nb">print</span><span class="p">(</span><span class="n">inpgrids</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>INPGRID BOTTOM REGULAR xpinp=109.0 ypinp=-37.0 alpinp=0.0 mxinp=80 myinp=90 dxinp=0.1 dyinp=0.1 EXCEPTION excval=-99.0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>READINP BOTTOM fac=1.0 fname1='my_bathymetry.bot' idla=3 nhedf=0 nhedt=0 nhedvec=0 FREE
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>INPGRID CURRENT REGULAR xpinp=109.0 ypinp=-37.0 alpinp=0.0 mxinp=16 myinp=18 dxinp=0.5 dyinp=0.5 NONSTATIONARY tbeginp=20230101.000000 deltinp=1.0 HR tendinp=20230102.000000
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>READINP CURRENT fac=1.0 fname1='currents.txt' idla=1 nhedf=0 nhedt=0 nhedvec=0 FREE
+</code></pre></div>
+<p><code>mxinp</code> and <code>myinp</code> count meshes, one less than the points in the file, as for the computational grid. A time-varying input grid takes <code>nonstationary</code> times, which SWAN accepts in nonstationary mode only; unlike the data interface, <code>SwanConfig</code> does not check this for hand-written grids. Each <code>grid_type</code> can appear once.</p>
+<h2 id="constant-wind-and-ice">Constant wind and ice<a class="headerlink" href="#constant-wind-and-ice" title="Permanent link">&para;</a></h2>
+<p>When the wind or the sea ice is the same over the whole domain, SWAN takes it as a single value with the <a class="autorefs autorefs-internal" title="            WIND
+
+
+  
+      pydantic-model
+  " href="../../reference/inpgrid/#rompy_swan.components.inpgrid.WIND"><code>WIND</code></a> and <a class="autorefs autorefs-internal" title="            ICE
+
+
+  
+      pydantic-model
+  " href="../../reference/inpgrid/#rompy_swan.components.inpgrid.ICE"><code>ICE</code></a> commands, with no input grid. They go in the <a class="autorefs autorefs-internal" title="            FORCING
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.FORCING"><code>FORCING</code></a> group, the <code>forcing</code> field of <code>SwanConfig</code>, which takes at most one of each:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">FORCING</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.inpgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICE</span><span class="p">,</span> <span class="n">WIND</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">forcing</span> <span class="o">=</span> <span class="n">FORCING</span><span class="p">(</span><span class="n">wind</span><span class="o">=</span><span class="n">WIND</span><span class="p">(</span><span class="n">vel</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">225.0</span><span class="p">),</span> <span class="n">ice</span><span class="o">=</span><span class="n">ICE</span><span class="p">(</span><span class="n">aice</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">hice</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">forcing</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>WIND vel=12.0 dir=225.0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ICE aice=0.2 hice=0.5
+</code></pre></div>
+<p>The wind direction follows the convention set by <code>SET</code> (in nautical convention, 225° is a wind <em>from</em> the south-west). Constant forcing has no times, so it works in stationary mode, and it can be combined with input grids from a data interface, for example GEBCO bathymetry with a constant wind:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.lockup</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPUTE</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">config</span> <span class="o">=</span> <span class="n">SwanConfig</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">startup</span><span class="o">=</span><span class="n">STARTUP</span><span class="p">(</span><span class="nb">set</span><span class="o">=</span><span class="n">SET</span><span class="p">(</span><span class="n">direction_convention</span><span class="o">=</span><span class="s2">"nautical"</span><span class="p">),</span> <span class="n">coordinates</span><span class="o">=</span><span class="n">COORDINATES</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">SPHERICAL</span><span class="p">())),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">inpgrid</span><span class="o">=</span><span class="n">DataInterface</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">forcing</span><span class="o">=</span><span class="n">FORCING</span><span class="p">(</span><span class="n">wind</span><span class="o">=</span><span class="n">WIND</span><span class="p">(</span><span class="n">vel</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">225.0</span><span class="p">)),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">physics</span><span class="o">=</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">()),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">lockup</span><span class="o">=</span><span class="n">LOCKUP</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="n">COMPUTE</span><span class="p">()),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">modelrun</span> <span class="o">=</span> <span class="n">ModelRun</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="s2">"constant_wind"</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">OUT_DIR</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">input_file</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">modelrun</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"INPUT"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">input_file</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"INPGRID"</span><span class="p">,</span> <span class="s2">"READINP"</span><span class="p">,</span> <span class="s2">"WIND"</span><span class="p">))))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>INPGRID BOTTOM REG 109.0 -37.0 0.0 8 9 1.0 1.0 EXC 99.0
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>READINP BOTTOM -1.0 'bottom.grd' 3 FREE
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>WIND vel=12.0 dir=225.0
+</code></pre></div>
+<p><code>WIND</code> and <code>ICE</code> used to be given inside <code>INPGRIDS</code>. That still works, but is deprecated and emits a <code>DeprecationWarning</code>; it also cannot be combined with a <code>DataInterface</code>, since <code>inpgrid</code> takes only one of the two. Move them to <code>forcing</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">INPGRIDS</span><span class="p">(</span><span class="n">inpgrids</span><span class="o">=</span><span class="p">[</span><span class="n">WIND</span><span class="p">(</span><span class="n">vel</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">225.0</span><span class="p">)])</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Specifying WIND inside INPGRIDS is deprecated. Use the `SwanConfig.forcing` field instead.
+</code></pre></div>
+<h2 id="see-it-in-the-notebooks">See it in the notebooks<a class="headerlink" href="#see-it-in-the-notebooks" title="Permanent link">&para;</a></h2>
+<div class="admonition example">
+<p class="admonition-title">See it in the notebooks</p>
+<ul>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/03_input_grids/">3. Input grids: bathymetry and wind</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/04_wave_boundaries/">4. Wave boundaries</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/boundaries_from_spectra/">Boundaries from spectra</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/input_grids/">Input grids</a> (example)</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../computational-grid/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Computational grid">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Computational grid
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../boundaries/" class="md-footer__link md-footer__link--next" aria-label="Next: Boundary and initial conditions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Boundary and initial conditions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

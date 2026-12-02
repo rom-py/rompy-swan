@@ -1,0 +1,3581 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Configure and run the SWAN spectral wave model from Python and YAML">
+      
+      
+      
+        <link rel="canonical" href="https://rom-py.github.io/rompy-swan/user-guide/physics/">
+      
+      
+        <link rel="prev" href="../modes/">
+      
+      
+        <link rel="next" href="../numerics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Physics - rompy-swan</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/rompy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#physics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <nav class="rompy-sites" aria-label="rompy documentation sites">
+  <div class="rompy-sites__inner md-grid"><a class="rompy-sites__link" href="https://rom-py.github.io/rompy/">rompy</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-xbeach/">XBeach</a><a class="rompy-sites__link rompy-sites__link--active" href="https://rom-py.github.io/rompy-swan/" aria-current="true">SWAN</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-schism/">SCHISM</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-notebooks/">Notebooks</a>
+  </div>
+</nav>
+  
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="rompy-swan" class="md-header__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rompy-swan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Physics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="rompy-swan" class="md-nav__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    rompy-swan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How rompy-swan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computational-grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-grids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boundaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stationary and nonstationary runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-physics-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The PHYSICS group
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The PHYSICS group">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-swan-does-without-a-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What SWAN does without a command
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wave-generation-gen1-gen2-and-gen3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave generation: GEN1, GEN2 and GEN3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wave generation: GEN1, GEN2 and GEN3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wind-drag-and-other-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wind drag and other settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whitecapping-and-swell-dissipation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whitecapping and swell dissipation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quadruplets-quadrupl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadruplets: QUADRUPL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triads-triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triads: TRIAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-induced-breaking-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth-induced breaking: BREAKING
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-friction-friction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bottom friction: FRICTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set-up: SETUP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffraction-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffraction: DIFFRACTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#obstacles-obstacle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obstacles: OBSTACLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vegetation-mud-sea-ice-and-turbulence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vegetation, mud, sea ice and turbulence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#infragravity-waves-and-scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infragravity waves and scattering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiter-limiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiter: LIMITER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-processes-off-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching processes off: OFF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running SWAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hotstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotstart and chained runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and boundary interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/startup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/inpgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lockup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lockup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/subcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subcomponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/rom-py/rompy-swan/blob/main/HISTORY.rst" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-physics-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The PHYSICS group
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The PHYSICS group">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-swan-does-without-a-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What SWAN does without a command
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wave-generation-gen1-gen2-and-gen3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wave generation: GEN1, GEN2 and GEN3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wave generation: GEN1, GEN2 and GEN3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wind-drag-and-other-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wind drag and other settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whitecapping-and-swell-dissipation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Whitecapping and swell dissipation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quadruplets-quadrupl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quadruplets: QUADRUPL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triads-triad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triads: TRIAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depth-induced-breaking-breaking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depth-induced breaking: BREAKING
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bottom-friction-friction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bottom friction: FRICTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set-up: SETUP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diffraction-diffraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diffraction: DIFFRACTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#obstacles-obstacle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obstacles: OBSTACLE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vegetation-mud-sea-ice-and-turbulence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vegetation, mud, sea ice and turbulence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#infragravity-waves-and-scattering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infragravity waves and scattering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limiter-limiter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limiter: LIMITER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-processes-off-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching processes off: OFF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="physics">Physics<a class="headerlink" href="#physics" title="Permanent link">&para;</a></h1>
+<p>The physics commands set the source terms of SWAN's action balance equation: wind input, whitecapping, wave-wave interactions, depth-induced breaking, bottom friction and the processes needed in special cases, such as obstacles, vegetation or sea ice. In rompy-swan each command is a component named after it (<code>GEN3</code>, <code>BREAKING</code>, <code>FRICTION</code>, ...), and the <a class="autorefs autorefs-internal" title="            PHYSICS
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.PHYSICS"><code>PHYSICS</code></a> group, the <code>physics</code> field of <a class="autorefs autorefs-internal" title="            SwanConfig
+
+
+  
+      pydantic-model
+  " href="../../reference/config/#rompy_swan.config.SwanConfig"><code>SwanConfig</code></a>, writes them in the order SWAN expects. Commands that are not set are not written, and SWAN then uses its default for that process.</p>
+<h2 id="the-physics-group">The PHYSICS group<a class="headerlink" href="#the-physics-group" title="Permanent link">&para;</a></h2>
+<p>Each field of <a class="autorefs autorefs-internal" title="            PHYSICS
+
+
+  
+      pydantic-model
+  " href="../../reference/groups/#rompy_swan.components.group.PHYSICS"><code>PHYSICS</code></a> takes one command, or one of its variants, and the group writes them in this order:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Components</th>
+<th>SWAN command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gen</code></td>
+<td><a class="autorefs autorefs-internal" title="            GEN1
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN1"><code>GEN1</code></a>, <a class="autorefs autorefs-internal" title="            GEN2
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN2"><code>GEN2</code></a>, <a class="autorefs autorefs-internal" title="            GEN3
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN3"><code>GEN3</code></a></td>
+<td><code>GEN1</code>, <code>GEN2</code>, <code>GEN3</code></td>
+</tr>
+<tr>
+<td><code>sswell</code></td>
+<td><a class="autorefs autorefs-internal" title="            SSWELL_ROGERS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ROGERS"><code>SSWELL_ROGERS</code></a>, <a class="autorefs autorefs-internal" title="            SSWELL_ARDHUIN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ARDHUIN"><code>SSWELL_ARDHUIN</code></a>, <a class="autorefs autorefs-internal" title="            SSWELL_ZIEGER
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ZIEGER"><code>SSWELL_ZIEGER</code></a></td>
+<td><code>SSWELL</code></td>
+</tr>
+<tr>
+<td><code>negatinp</code></td>
+<td><a class="autorefs autorefs-internal" title="            NEGATINP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.NEGATINP"><code>NEGATINP</code></a></td>
+<td><code>NEGATINP</code></td>
+</tr>
+<tr>
+<td><code>wcapping</code></td>
+<td><a class="autorefs autorefs-internal" title="            WCAPPING_KOMEN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.WCAPPING_KOMEN"><code>WCAPPING_KOMEN</code></a>, <a class="autorefs autorefs-internal" title="            WCAPPING_AB
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.WCAPPING_AB"><code>WCAPPING_AB</code></a></td>
+<td><code>WCAPPING</code></td>
+</tr>
+<tr>
+<td><code>quadrupl</code></td>
+<td><a class="autorefs autorefs-internal" title="            QUADRUPL
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.QUADRUPL"><code>QUADRUPL</code></a></td>
+<td><code>QUADRUPL</code></td>
+</tr>
+<tr>
+<td><code>breaking</code></td>
+<td><a class="autorefs autorefs-internal" title="            BREAKING_CONSTANT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BREAKING_CONSTANT"><code>BREAKING_CONSTANT</code></a>, <a class="autorefs autorefs-internal" title="            BREAKING_BKD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BREAKING_BKD"><code>BREAKING_BKD</code></a></td>
+<td><code>BREAKING</code></td>
+</tr>
+<tr>
+<td><code>friction</code></td>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_JONSWAP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_JONSWAP"><code>FRICTION_JONSWAP</code></a>, <a class="autorefs autorefs-internal" title="            FRICTION_COLLINS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_COLLINS"><code>FRICTION_COLLINS</code></a>, <a class="autorefs autorefs-internal" title="            FRICTION_MADSEN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_MADSEN"><code>FRICTION_MADSEN</code></a>, <a class="autorefs autorefs-internal" title="            FRICTION_RIPPLES
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_RIPPLES"><code>FRICTION_RIPPLES</code></a></td>
+<td><code>FRICTION</code></td>
+</tr>
+<tr>
+<td><code>triad</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRIAD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD"><code>TRIAD</code></a>, <a class="autorefs autorefs-internal" title="            TRIAD_DCTA
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_DCTA"><code>TRIAD_DCTA</code></a>, <a class="autorefs autorefs-internal" title="            TRIAD_LTA
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_LTA"><code>TRIAD_LTA</code></a>, <a class="autorefs autorefs-internal" title="            TRIAD_SPB
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_SPB"><code>TRIAD_SPB</code></a></td>
+<td><code>TRIAD</code></td>
+</tr>
+<tr>
+<td><code>vegetation</code></td>
+<td><a class="autorefs autorefs-internal" title="            VEGETATION
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.VEGETATION"><code>VEGETATION</code></a></td>
+<td><code>VEGETATION</code></td>
+</tr>
+<tr>
+<td><code>mud</code></td>
+<td><a class="autorefs autorefs-internal" title="            MUD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.MUD"><code>MUD</code></a></td>
+<td><code>MUD</code></td>
+</tr>
+<tr>
+<td><code>sice</code></td>
+<td><a class="autorefs autorefs-internal" title="            SICE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE"><code>SICE</code></a>, <a class="autorefs autorefs-internal" title="            SICE_R19
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_R19"><code>SICE_R19</code></a>, <a class="autorefs autorefs-internal" title="            SICE_D15
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_D15"><code>SICE_D15</code></a>, <a class="autorefs autorefs-internal" title="            SICE_M18
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_M18"><code>SICE_M18</code></a>, <a class="autorefs autorefs-internal" title="            SICE_R21B
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_R21B"><code>SICE_R21B</code></a></td>
+<td><code>SICE</code></td>
+</tr>
+<tr>
+<td><code>turbulence</code></td>
+<td><a class="autorefs autorefs-internal" title="            TURBULENCE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TURBULENCE"><code>TURBULENCE</code></a></td>
+<td><code>TURBULENCE</code></td>
+</tr>
+<tr>
+<td><code>bragg</code></td>
+<td><a class="autorefs autorefs-internal" title="            BRAGG
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BRAGG"><code>BRAGG</code></a>, <a class="autorefs autorefs-internal" title="            BRAGG_FT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BRAGG_FT"><code>BRAGG_FT</code></a>, <a class="autorefs autorefs-internal" title="            BRAGG_FILE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BRAGG_FILE"><code>BRAGG_FILE</code></a></td>
+<td><code>BRAGG</code></td>
+</tr>
+<tr>
+<td><code>limiter</code></td>
+<td><a class="autorefs autorefs-internal" title="            LIMITER
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.LIMITER"><code>LIMITER</code></a></td>
+<td><code>LIMITER</code></td>
+</tr>
+<tr>
+<td><code>obstacle</code></td>
+<td><a class="autorefs autorefs-internal" title="            OBSTACLES
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OBSTACLES"><code>OBSTACLES</code></a></td>
+<td>one <code>OBSTACLE</code> per obstacle</td>
+</tr>
+<tr>
+<td><code>setup</code></td>
+<td><a class="autorefs autorefs-internal" title="            SETUP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SETUP"><code>SETUP</code></a></td>
+<td><code>SETUP</code></td>
+</tr>
+<tr>
+<td><code>diffraction</code></td>
+<td><a class="autorefs autorefs-internal" title="            DIFFRACTION
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.DIFFRACTION"><code>DIFFRACTION</code></a></td>
+<td><code>DIFFRACTION</code></td>
+</tr>
+<tr>
+<td><code>surfbeat</code></td>
+<td><a class="autorefs autorefs-internal" title="            SURFBEAT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SURFBEAT"><code>SURFBEAT</code></a></td>
+<td><code>SURFBEAT</code></td>
+</tr>
+<tr>
+<td><code>scat</code></td>
+<td><a class="autorefs autorefs-internal" title="            SCAT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SCAT"><code>SCAT</code></a></td>
+<td><code>SCAT</code></td>
+</tr>
+<tr>
+<td><code>deactivate</code></td>
+<td><a class="autorefs autorefs-internal" title="            OFFS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OFFS"><code>OFFS</code></a></td>
+<td>one <code>OFF</code> per process</td>
+</tr>
+</tbody>
+</table>
+<p>A typical coastal model sets the generation, breaking, friction and triads:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">PHYSICS</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">BREAKING_CONSTANT</span><span class="p">,</span> <span class="n">FRICTION_JONSWAP</span><span class="p">,</span> <span class="n">GEN3</span><span class="p">,</span> <span class="n">TRIAD</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">physics</span> <span class="o">=</span> <span class="n">PHYSICS</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">(),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">breaking</span><span class="o">=</span><span class="n">BREAKING_CONSTANT</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.73</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">friction</span><span class="o">=</span><span class="n">FRICTION_JONSWAP</span><span class="p">(</span><span class="n">cfjon</span><span class="o">=</span><span class="mf">0.038</span><span class="p">),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">triad</span><span class="o">=</span><span class="n">TRIAD</span><span class="p">(),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">physics</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 WESTHUYSEN DRAG WU
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BREAKING CONSTANT alpha=1.0 gamma=0.73
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>FRICTION JONSWAP CONSTANT cfjon=0.038
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>TRIAD
+</code></pre></div>
+<h3 id="what-swan-does-without-a-command">What SWAN does without a command<a class="headerlink" href="#what-swan-does-without-a-command" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Without a command</th>
+<th>Switch on or change with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wind input and whitecapping</td>
+<td>third-generation, WESTHUYSEN since SWAN 41.45 (KOMEN before)</td>
+<td><code>GEN3(source_terms=...)</code>, <code>WCAPPING_*</code></td>
+</tr>
+<tr>
+<td>Quadruplets</td>
+<td>on with third-generation physics</td>
+<td><code>QUADRUPL</code>; off with <code>OFF QUADRUPL</code></td>
+</tr>
+<tr>
+<td>Depth-induced breaking</td>
+<td>on, constant breaker index (<code>alpha=1.0</code>, <code>gamma=0.73</code>)</td>
+<td><code>BREAKING_CONSTANT</code>, <code>BREAKING_BKD</code>; off with <code>OFF BREAKING</code></td>
+</tr>
+<tr>
+<td>Bottom friction</td>
+<td><strong>off</strong></td>
+<td><code>FRICTION_*</code></td>
+</tr>
+<tr>
+<td>Triads</td>
+<td><strong>off</strong></td>
+<td><code>TRIAD</code>, <code>TRIAD_DCTA</code>, <code>TRIAD_LTA</code>, <code>TRIAD_SPB</code></td>
+</tr>
+<tr>
+<td>Set-up, diffraction, vegetation, mud, sea ice, obstacles, ...</td>
+<td>off</td>
+<td>their components</td>
+</tr>
+</tbody>
+</table>
+<p>Friction and triads matter in shallow water, so coastal models usually switch them on. Writing the defaults you rely on, as above, also keeps the command file readable and independent of the SWAN version.</p>
+<h2 id="wave-generation-gen1-gen2-and-gen3">Wave generation: GEN1, GEN2 and GEN3<a class="headerlink" href="#wave-generation-gen1-gen2-and-gen3" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            GEN3
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN3"><code>GEN3</code></a> runs SWAN in third-generation mode. Its <a class="autorefs autorefs-internal" title="            source_terms
+
+
+  
+      pydantic-field
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN3.source_terms"><code>source_terms</code></a> choose the package of wind input and whitecapping formulations, and default to SWAN's default, WESTHUYSEN, which rompy-swan writes explicitly:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Formulations</th>
+<th>Own options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            WESTHUYSEN
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.WESTHUYSEN"><code>WESTHUYSEN</code></a></td>
+<td>Yan (1987) wind input, saturation-based whitecapping (Van der Westhuysen et al., 2007)</td>
+<td><code>cds2</code>, <code>br</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            KOMEN
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.KOMEN"><code>KOMEN</code></a></td>
+<td>WAM cycle 3 (Komen et al., 1984)</td>
+<td><code>cds2</code>, <code>stpm</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            JANSSEN
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.JANSSEN"><code>JANSSEN</code></a></td>
+<td>WAM cycle 4 (Janssen, 1991)</td>
+<td><code>cds1</code>, <code>delta</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            ST6
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.ST6"><code>ST6</code></a></td>
+<td>Rogers et al. (2012) wind input and whitecapping</td>
+<td><code>a1sds</code>, <code>a2sds</code> (required), <code>p1sds</code>, <code>p2sds</code>, ...</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            ST6C1
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.ST6C1"><code>ST6C1</code></a> to <a class="autorefs autorefs-internal" title="            ST6C5
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.ST6C5"><code>ST6C5</code></a></td>
+<td>ST6 with the calibrations listed in the SWAN manual</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">JANSSEN</span><span class="p">,</span> <span class="n">KOMEN</span><span class="p">,</span> <span class="n">ST6C1</span><span class="p">,</span> <span class="n">WESTHUYSEN</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span> <span class="n">terms</span> <span class="ow">in</span> <span class="p">[</span><span class="n">WESTHUYSEN</span><span class="p">(),</span> <span class="n">KOMEN</span><span class="p">(),</span> <span class="n">JANSSEN</span><span class="p">(),</span> <span class="n">ST6C1</span><span class="p">()]:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">GEN3</span><span class="p">(</span><span class="n">source_terms</span><span class="o">=</span><span class="n">terms</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 WESTHUYSEN DRAG WU
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>GEN3 KOMEN DRAG WU
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>GEN3 JANSSEN DRAG WU
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>GEN3 ST6 a1sds=4.7e-07 a2sds=6.6e-06 p1sds=4.0 p2sds=4.0 UP HWANG VECTAU U10PROXY windscaling=28.0 AGROW
+</code></pre></div>
+<p>All packages take <code>agrow=True</code>, which adds the linear wave growth term of Cavaleri and Malanotte-Rizzoli (1981) with coefficient <code>a</code> (SWAN default 0.0015). It helps waves grow from calm seas; the ST6 calibrations switch it on.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">GEN3</span><span class="p">(</span><span class="n">source_terms</span><span class="o">=</span><span class="n">KOMEN</span><span class="p">(</span><span class="n">cds2</span><span class="o">=</span><span class="mf">2.36e-5</span><span class="p">,</span> <span class="n">agrow</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 KOMEN cds2=2.36e-05 DRAG WU AGROW
+</code></pre></div>
+<p>ST6 is meant to be used with the non-breaking swell dissipation <code>SSWELL</code> (below), which the ST6 presets do not add:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">SSWELL_ZIEGER</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">(</span><span class="n">source_terms</span><span class="o">=</span><span class="n">ST6C1</span><span class="p">()),</span> <span class="n">sswell</span><span class="o">=</span><span class="n">SSWELL_ZIEGER</span><span class="p">())</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 ST6 a1sds=4.7e-07 a2sds=6.6e-06 p1sds=4.0 p2sds=4.0 UP HWANG VECTAU U10PROXY windscaling=28.0 AGROW
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SSWELL ZIEGER
+</code></pre></div>
+<p><a class="autorefs autorefs-internal" title="            GEN1
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN1"><code>GEN1</code></a> and <a class="autorefs autorefs-internal" title="            GEN2
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.GEN2"><code>GEN2</code></a> select SWAN's first- and second-generation formulations, with their coefficients (<code>cf10</code>, <code>cf20</code>, ..., <code>cdrag</code>, <code>umin</code>). Without options they write the bare command, and SWAN uses its defaults:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">GEN1</span><span class="p">,</span> <span class="n">GEN2</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">GEN1</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">GEN2</span><span class="p">(</span><span class="n">cf10</span><span class="o">=</span><span class="mf">188.0</span><span class="p">,</span> <span class="n">cdrag</span><span class="o">=</span><span class="mf">0.0012</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN1
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>GEN2 cf10=188.0 cdrag=0.0012
+</code></pre></div>
+<h3 id="wind-drag-and-other-settings">Wind drag and other settings<a class="headerlink" href="#wind-drag-and-other-settings" title="Permanent link">&para;</a></h3>
+<p>The wind drag formulation is part of the source terms: <a class="autorefs autorefs-internal" title="            wind_drag
+
+
+  
+      pydantic-field
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.WESTHUYSEN.wind_drag"><code>wind_drag</code></a> is <code>"wu"</code> (Wu, 1982, SWAN's default, written as <code>DRAG WU</code>) or <code>"fit"</code> (Zijlema et al., 2012) for the WESTHUYSEN, KOMEN and JANSSEN packages. ST6 has its own formulations, <code>"hwang"</code> (default), <code>"fan"</code> and <code>"ecmwf"</code>, and a debias factor <code>cdfac</code> that SWAN only supports with <code>hwang</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">ST6</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">GEN3</span><span class="p">(</span><span class="n">source_terms</span><span class="o">=</span><span class="n">WESTHUYSEN</span><span class="p">(</span><span class="n">wind_drag</span><span class="o">=</span><span class="s2">"fit"</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">ST6</span><span class="p">(</span><span class="n">a1sds</span><span class="o">=</span><span class="mf">4.7e-7</span><span class="p">,</span> <span class="n">a2sds</span><span class="o">=</span><span class="mf">6.6e-6</span><span class="p">,</span> <span class="n">wind_drag</span><span class="o">=</span><span class="s2">"fan"</span><span class="p">,</span> <span class="n">cdfac</span><span class="o">=</span><span class="mf">0.89</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 WESTHUYSEN DRAG FIT
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Value error, Debias is only supported with hwang wind drag, not fan
+</code></pre></div>
+<p>Other settings that affect the physics belong to the <a class="autorefs autorefs-internal" title="            SET
+
+
+  
+      pydantic-model
+  " href="../../reference/startup/#rompy_swan.components.startup.SET"><code>SET</code></a> command, the <code>set</code> field of the startup group: the cap on the wind drag coefficient <a class="autorefs autorefs-internal" title="            cdcap
+
+
+  
+      pydantic-field
+  " href="../../reference/startup/#rompy_swan.components.startup.SET.cdcap"><code>cdcap</code></a>, the scaling of wind input by the open-water fraction in sea ice <a class="autorefs autorefs-internal" title="            icewind
+
+
+  
+      pydantic-field
+  " href="../../reference/startup/#rompy_swan.components.startup.SET.icewind"><code>icewind</code></a>, the maximum Froude number of currents <a class="autorefs autorefs-internal" title="            froudmax
+
+
+  
+      pydantic-field
+  " href="../../reference/startup/#rompy_swan.components.startup.SET.froudmax"><code>froudmax</code></a>, gravity and water density. SWAN takes winds at 10 m elevation; rompy-swan has no setting for another height, so convert the winds before using them as input.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.startup</span><span class="w"> </span><span class="kn">import</span> <span class="n">SET</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">SET</span><span class="p">(</span><span class="n">cdcap</span><span class="o">=</span><span class="mf">2.5e-3</span><span class="p">,</span> <span class="n">direction_convention</span><span class="o">=</span><span class="s2">"nautical"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SET cdcap=0.0025 NAUTICAL
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>SET</code> is written at the start of the command file, before <code>GEN3</code>, and the <code>GEN</code> commands reset the power of the spectral tail. A <a class="autorefs autorefs-internal" title="            pwtail
+
+
+  
+      pydantic-field
+  " href="../../reference/startup/#rompy_swan.components.startup.SET.pwtail"><code>pwtail</code></a> set in <code>SET</code> is therefore overridden, and rompy-swan logs a warning when it is given.</p>
+</div>
+<h2 id="whitecapping-and-swell-dissipation">Whitecapping and swell dissipation<a class="headerlink" href="#whitecapping-and-swell-dissipation" title="Permanent link">&para;</a></h2>
+<p>Each <code>GEN3</code> package includes a whitecapping formulation. <code>WCAPPING</code> replaces it, and is mainly used to tune or combine formulations:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" title="            WCAPPING_KOMEN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.WCAPPING_KOMEN"><code>WCAPPING_KOMEN</code></a>: pulse-based whitecapping of Komen et al. (1984), with <code>cds2</code> (SWAN default 2.36e-5), <code>stpm</code>, <code>powst</code>, <code>delta</code> (default 1 since SWAN 40.91A) and <code>powk</code>;</li>
+<li><a class="autorefs autorefs-internal" title="            WCAPPING_AB
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.WCAPPING_AB"><code>WCAPPING_AB</code></a>: saturation-based whitecapping of Alves and Banner (2003), with <code>cds2</code> and <code>br</code>, and with <code>current=True</code> the current-induced dissipation of Van der Westhuysen (2012), coefficient <code>cds3</code>.</li>
+</ul>
+<p>The swell dissipation <code>SSWELL</code> damps non-breaking swell: <a class="autorefs autorefs-internal" title="            SSWELL_ROGERS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ROGERS"><code>SSWELL_ROGERS</code></a>, <a class="autorefs autorefs-internal" title="            SSWELL_ARDHUIN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ARDHUIN"><code>SSWELL_ARDHUIN</code></a> or <a class="autorefs autorefs-internal" title="            SSWELL_ZIEGER
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SSWELL_ZIEGER"><code>SSWELL_ZIEGER</code></a>. <a class="autorefs autorefs-internal" title="            NEGATINP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.NEGATINP"><code>NEGATINP</code></a> adds negative wind input for waves running against the wind; it is meant for use with <code>SSWELL ZIEGER</code>, and the group logs a warning when it is used without it.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEGATINP</span><span class="p">,</span> <span class="n">WCAPPING_AB</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">WCAPPING_AB</span><span class="p">(</span><span class="n">cds2</span><span class="o">=</span><span class="mf">5.0e-5</span><span class="p">,</span> <span class="n">br</span><span class="o">=</span><span class="mf">1.75e-3</span><span class="p">,</span> <span class="n">current</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cds3</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">sswell</span><span class="o">=</span><span class="n">SSWELL_ZIEGER</span><span class="p">(</span><span class="n">b1</span><span class="o">=</span><span class="mf">0.00025</span><span class="p">),</span> <span class="n">negatinp</span><span class="o">=</span><span class="n">NEGATINP</span><span class="p">(</span><span class="n">rdcoef</span><span class="o">=</span><span class="mf">0.04</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>WCAPPING AB cds2=5e-05 br=0.00175 CURRENT cds3=0.8
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>SSWELL ZIEGER b1=0.00025
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>NEGATINP rdcoef=0.04
+</code></pre></div>
+<h2 id="quadruplets-quadrupl">Quadruplets: QUADRUPL<a class="headerlink" href="#quadruplets-quadrupl" title="Permanent link">&para;</a></h2>
+<p>Four-wave interactions are on by default with <code>GEN3</code>, computed with the Discrete Interaction Approximation (DIA). <a class="autorefs autorefs-internal" title="            QUADRUPL
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.QUADRUPL"><code>QUADRUPL</code></a> changes the numerical procedure <a class="autorefs autorefs-internal" title="            iquad
+
+
+  
+      pydantic-field
+  " href="../../reference/physics/#rompy_swan.components.physics.QUADRUPL.iquad"><code>iquad</code></a> (SWAN default 2, explicit per sweep; 3 or 8 per iteration, advised with currents; 4 multiple DIA; 51 to 53 the exact XNL computation) and the DIA coefficients <code>lambd</code> (written as <code>lambda</code>), <code>cnl4</code> and the shallow-water scaling <code>csh1</code> to <code>csh3</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">QUADRUPL</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">QUADRUPL</span><span class="p">(</span><span class="n">iquad</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">lambd</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>QUADRUPL iquad=3 lambda=0.25
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Quadruplets need wind</p>
+<p>SWAN refuses to compute quadruplets when there is no wind: a model forced only by boundary swell stops with an error. Switch them off with <code>OFF QUADRUPL</code>, as in <a href="../../getting-started/first-model/">Your first model</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">OFF</span><span class="p">,</span> <span class="n">OFFS</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">physics</span> <span class="o">=</span> <span class="n">PHYSICS</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">(),</span> <span class="n">deactivate</span><span class="o">=</span><span class="n">OFFS</span><span class="p">(</span><span class="n">offs</span><span class="o">=</span><span class="p">[</span><span class="n">OFF</span><span class="p">(</span><span class="n">physics</span><span class="o">=</span><span class="s2">"quadrupl"</span><span class="p">)]))</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">physics</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 WESTHUYSEN DRAG WU
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>OFF QUADRUPL
+</code></pre></div>
+</div>
+<h2 id="triads-triad">Triads: TRIAD<a class="headerlink" href="#triads-triad" title="Permanent link">&para;</a></h2>
+<p>Three-wave interactions move energy to higher frequencies (and to the infragravity band) in shallow water. They are off unless set.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Writes</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            TRIAD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD"><code>TRIAD</code></a></td>
+<td><code>TRIAD</code></td>
+<td>SWAN's default method (DCTA in SWAN 41.45 and later)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_DCTA
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_DCTA"><code>TRIAD_DCTA</code></a></td>
+<td><code>TRIAD DCTA</code></td>
+<td>Distributed Collinear Triad Approximation (Booij et al., 2009), <code>trfac</code>, <code>p</code>, collinear or not (<code>noncolinear</code>)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_LTA
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_LTA"><code>TRIAD_LTA</code></a></td>
+<td><code>TRIAD LTA</code></td>
+<td>Lumped Triad Approximation (Eldeberky, 1996), <code>trfac</code>, <code>cutfr</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            TRIAD_SPB
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TRIAD_SPB"><code>TRIAD_SPB</code></a></td>
+<td><code>TRIAD SPB</code></td>
+<td>Becq-Girard et al. (1999), <code>trfac</code>, <code>a</code>, <code>b</code></td>
+</tr>
+</tbody>
+</table>
+<p>The DCTA, LTA and SPB methods take the parametrisation of the biphase, <a class="autorefs autorefs-internal" title="            ELDEBERKY
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.ELDEBERKY"><code>ELDEBERKY</code></a> (SWAN's default) or <a class="autorefs autorefs-internal" title="            DEWIT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.DEWIT"><code>DEWIT</code></a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRIAD_DCTA</span><span class="p">,</span> <span class="n">TRIAD_LTA</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEWIT</span><span class="p">,</span> <span class="n">ELDEBERKY</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">TRIAD</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">TRIAD_DCTA</span><span class="p">(</span><span class="n">trfac</span><span class="o">=</span><span class="mf">4.4</span><span class="p">,</span> <span class="n">biphase</span><span class="o">=</span><span class="n">DEWIT</span><span class="p">(</span><span class="n">lpar</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">TRIAD_LTA</span><span class="p">(</span><span class="n">trfac</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">cutfr</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">biphase</span><span class="o">=</span><span class="n">ELDEBERKY</span><span class="p">(</span><span class="n">urcrit</span><span class="o">=</span><span class="mf">0.63</span><span class="p">))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>TRIAD
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>TRIAD DCTA trfac=4.4 COLL BIPHASE DEWIT lpar=1.0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>TRIAD LTA trfac=0.8 cutfr=2.5 BIPHASE ELDEBERKY urcrit=0.63
+</code></pre></div>
+<p>The options of <code>TRIAD</code> itself (<code>itriad</code>, <code>trfac</code>, <code>cutfr</code>, <code>a</code>, <code>b</code>, <code>ucrit</code>, <code>urslim</code>) follow the syntax of SWAN before 41.45. With a current SWAN, set the method with one of the other three components.</p>
+<h2 id="depth-induced-breaking-breaking">Depth-induced breaking: BREAKING<a class="headerlink" href="#depth-induced-breaking-breaking" title="Permanent link">&para;</a></h2>
+<p>Breaking is on by default in SWAN, with a constant breaker index. The two variants:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" title="            BREAKING_CONSTANT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BREAKING_CONSTANT"><code>BREAKING_CONSTANT</code></a>: Battjes and Janssen (1978) with a constant breaker index <code>gamma</code> (SWAN default 0.73) and dissipation coefficient <code>alpha</code> (default 1.0);</li>
+<li><a class="autorefs autorefs-internal" title="            BREAKING_BKD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BREAKING_BKD"><code>BREAKING_BKD</code></a>: Salmon et al. (2015), with a breaker index that depends on the bottom slope and the dimensionless depth, <code>alpha</code>, <code>gamma0</code> (default 0.54) and <code>a1</code> to <code>a3</code>. It suits beaches and varying bathymetry better than a constant index.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">BREAKING_BKD</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">BREAKING_CONSTANT</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">BREAKING_CONSTANT</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">0.73</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">BREAKING_BKD</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">gamma0</span><span class="o">=</span><span class="mf">0.54</span><span class="p">,</span> <span class="n">a1</span><span class="o">=</span><span class="mf">7.59</span><span class="p">,</span> <span class="n">a2</span><span class="o">=-</span><span class="mf">8.06</span><span class="p">,</span> <span class="n">a3</span><span class="o">=</span><span class="mf">8.09</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BREAKING CONSTANT
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BREAKING CONSTANT alpha=1.0 gamma=0.73
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BREAKING BKD alpha=1.0 gamma0=0.54 a1=7.59 a2=-8.06 a3=8.09
+</code></pre></div>
+<h2 id="bottom-friction-friction">Bottom friction: FRICTION<a class="headerlink" href="#bottom-friction-friction" title="Permanent link">&para;</a></h2>
+<p>Bottom friction is off unless set:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Writes</th>
+<th>Formulation</th>
+<th>Coefficient (SWAN default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_JONSWAP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_JONSWAP"><code>FRICTION_JONSWAP</code></a></td>
+<td><code>FRICTION JONSWAP CONSTANT</code></td>
+<td>Empirical (Hasselmann et al., 1973)</td>
+<td><code>cfjon</code> (0.038 m²/s³)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_COLLINS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_COLLINS"><code>FRICTION_COLLINS</code></a></td>
+<td><code>FRICTION COLLINS</code></td>
+<td>Drag law (Collins, 1972)</td>
+<td><code>cfw</code> (0.015)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_MADSEN
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_MADSEN"><code>FRICTION_MADSEN</code></a></td>
+<td><code>FRICTION MADSEN</code></td>
+<td>Eddy viscosity (Madsen et al., 1988)</td>
+<td>roughness <code>kn</code> (0.05 m)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            FRICTION_RIPPLES
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.FRICTION_RIPPLES"><code>FRICTION_RIPPLES</code></a></td>
+<td><code>FRICTION RIPPLES</code></td>
+<td>Ripple formation (Smith et al., 2011)</td>
+<td>sediment specific gravity <code>s</code> (2.65) and diameter <code>d</code> (0.0001 m)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRICTION_COLLINS</span><span class="p">,</span> <span class="n">FRICTION_MADSEN</span><span class="p">,</span> <span class="n">FRICTION_RIPPLES</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span> <span class="n">friction</span> <span class="ow">in</span> <span class="p">[</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">FRICTION_JONSWAP</span><span class="p">(</span><span class="n">cfjon</span><span class="o">=</span><span class="mf">0.038</span><span class="p">),</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">FRICTION_COLLINS</span><span class="p">(</span><span class="n">cfw</span><span class="o">=</span><span class="mf">0.015</span><span class="p">),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">FRICTION_MADSEN</span><span class="p">(</span><span class="n">kn</span><span class="o">=</span><span class="mf">0.05</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">FRICTION_RIPPLES</span><span class="p">(</span><span class="n">s</span><span class="o">=</span><span class="mf">2.65</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="mf">0.0002</span><span class="p">),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">]:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">friction</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>FRICTION JONSWAP CONSTANT cfjon=0.038
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>FRICTION COLLINS cfw=0.015
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>FRICTION MADSEN kn=0.05
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>FRICTION RIPPLES S=2.65 D=0.0002
+</code></pre></div>
+<p>A friction coefficient that varies in space is read from an input grid (<code>var="friction"</code>, see <a href="../input-grids/">Input grids and forcing</a>). The <code>FRICTION</code> command is still needed to choose the formulation; its coefficient is then ignored.</p>
+<h2 id="set-up-setup">Set-up: SETUP<a class="headerlink" href="#set-up-setup" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            SETUP
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SETUP"><code>SETUP</code></a> computes the wave-induced set-up and adds it to the depth. SWAN sets the set-up to zero at the deepest point of the grid; <a class="autorefs autorefs-internal" title="            supcor
+
+
+  
+      pydantic-field
+  " href="../../reference/physics/#rompy_swan.components.physics.SETUP.supcor"><code>supcor</code></a> adds a constant to impose another value.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">SETUP</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">SETUP</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">SETUP</span><span class="p">(</span><span class="n">supcor</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SETUP
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>SETUP supcor=0.05
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Set-up is only meaningful on open coasts, not in closed basins such as lakes and estuaries. SWAN does not compute it correctly in spherical coordinates, nor on unstructured grids, nor in parallel (MPI or OpenMP) runs.</p>
+</div>
+<h2 id="diffraction-diffraction">Diffraction: DIFFRACTION<a class="headerlink" href="#diffraction-diffraction" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            DIFFRACTION
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.DIFFRACTION"><code>DIFFRACTION</code></a> adds SWAN's phase-decoupled diffraction approximation, reasonable behind breakwaters with a beach down-wave but not in harbours. The grid near the tip of the obstacle should resolve 1/5 to 1/10 of the dominant wave length. Diffraction computations often converge poorly: the SWAN manual recommends under-relaxation, <code>NUMERIC STOPC ... STAT alfa=0.01</code> (see <a href="../numerics/">Numerics</a>), or smoothing with <code>smpar</code> and <code>smnum</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NUMERIC</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">DIFFRACTION</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.numerics</span><span class="w"> </span><span class="kn">import</span> <span class="n">STAT</span><span class="p">,</span> <span class="n">STOPC</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">DIFFRACTION</span><span class="p">()</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">DIFFRACTION</span><span class="p">(</span><span class="n">idiffr</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">smpar</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">smnum</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">NUMERIC</span><span class="p">(</span><span class="n">stop</span><span class="o">=</span><span class="n">STOPC</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">STAT</span><span class="p">(</span><span class="n">mxitst</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">alfa</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>DIFFRACTION
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>DIFFRACTION idiffr=1 smpar=0.2 smnum=10
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>NUMERIC STOPC STATIONARY mxitst=50 alfa=0.01
+</code></pre></div>
+<h2 id="obstacles-obstacle">Obstacles: OBSTACLE<a class="headerlink" href="#obstacles-obstacle" title="Permanent link">&para;</a></h2>
+<p>An <a class="autorefs autorefs-internal" title="            OBSTACLE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OBSTACLE"><code>OBSTACLE</code></a> is a sub-grid line, such as a breakwater or dam, through which waves are transmitted and against which they are reflected. The <code>obstacle</code> field takes an <a class="autorefs autorefs-internal" title="            OBSTACLES
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OBSTACLES"><code>OBSTACLES</code></a> list, written as one <code>OBSTACLE</code> command per obstacle. Each obstacle has a <a class="autorefs autorefs-internal" title="            LINE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.LINE"><code>LINE</code></a> of corner points, which must cross at least one line of the computational grid, and optionally:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transmission</code></td>
+<td><a class="autorefs autorefs-internal" title="            TRANSM
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.TRANSM"><code>TRANSM</code></a> constant coefficient (SWAN default 0, full blockage); <a class="autorefs autorefs-internal" title="            TRANS1D
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.TRANS1D"><code>TRANS1D</code></a> per frequency; <a class="autorefs autorefs-internal" title="            TRANS2D
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.TRANS2D"><code>TRANS2D</code></a> per frequency and direction; <a class="autorefs autorefs-internal" title="            GODA
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.GODA"><code>GODA</code></a> and <a class="autorefs autorefs-internal" title="            DANGREMOND
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.DANGREMOND"><code>DANGREMOND</code></a>, computed from the obstacle height and the incident waves (<code>DAM</code>)</td>
+</tr>
+<tr>
+<td><code>reflection</code></td>
+<td><a class="autorefs autorefs-internal" title="            REFL
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.REFL"><code>REFL</code></a> constant coefficient <code>reflc</code> (SWAN default 1.0 when given)</td>
+</tr>
+<tr>
+<td><code>reflection_type</code></td>
+<td><a class="autorefs autorefs-internal" title="            RSPEC
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.RSPEC"><code>RSPEC</code></a> specular (default) or <a class="autorefs autorefs-internal" title="            RDIFF
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.RDIFF"><code>RDIFF</code></a> diffuse reflection</td>
+</tr>
+<tr>
+<td><code>freeboard</code></td>
+<td><a class="autorefs autorefs-internal" title="            FREEBOARD
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.physics.FREEBOARD"><code>FREEBOARD</code></a>: transmission and reflection that depend on the freeboard <code>hgt</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">OBSTACLE</span><span class="p">,</span> <span class="n">OBSTACLES</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">GODA</span><span class="p">,</span> <span class="n">LINE</span><span class="p">,</span> <span class="n">RDIFF</span><span class="p">,</span> <span class="n">REFL</span><span class="p">,</span> <span class="n">TRANSM</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">breakwater</span> <span class="o">=</span> <span class="n">OBSTACLE</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">transmission</span><span class="o">=</span><span class="n">TRANSM</span><span class="p">(</span><span class="n">trcoef</span><span class="o">=</span><span class="mf">0.3</span><span class="p">),</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">reflection</span><span class="o">=</span><span class="n">REFL</span><span class="p">(</span><span class="n">reflc</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">reflection_type</span><span class="o">=</span><span class="n">RDIFF</span><span class="p">(</span><span class="n">pown</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">line</span><span class="o">=</span><span class="n">LINE</span><span class="p">(</span><span class="n">xp</span><span class="o">=</span><span class="p">[</span><span class="mf">115.735</span><span class="p">,</span> <span class="mf">115.745</span><span class="p">],</span> <span class="n">yp</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">32.065</span><span class="p">,</span> <span class="o">-</span><span class="mf">32.055</span><span class="p">]),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">dam</span> <span class="o">=</span> <span class="n">OBSTACLE</span><span class="p">(</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">transmission</span><span class="o">=</span><span class="n">GODA</span><span class="p">(</span><span class="n">hgt</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">2.6</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.15</span><span class="p">),</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">line</span><span class="o">=</span><span class="n">LINE</span><span class="p">(</span><span class="n">xp</span><span class="o">=</span><span class="p">[</span><span class="mf">115.70</span><span class="p">,</span> <span class="mf">115.72</span><span class="p">,</span> <span class="mf">115.74</span><span class="p">],</span> <span class="n">yp</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">32.10</span><span class="p">,</span> <span class="o">-</span><span class="mf">32.10</span><span class="p">,</span> <span class="o">-</span><span class="mf">32.09</span><span class="p">]),</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">obstacle</span><span class="o">=</span><span class="n">OBSTACLES</span><span class="p">(</span><span class="n">obstacles</span><span class="o">=</span><span class="p">[</span><span class="n">breakwater</span><span class="p">,</span> <span class="n">dam</span><span class="p">]))</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>OBSTACLE TRANSM trcoef=0.3 REFL reflc=0.5 RDIFF pown=1.0 LINE 115.735 -32.065 115.745 -32.055
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>OBSTACLE DAM GODA hgt=1.5 alpha=2.6 beta=0.15 LINE 115.7 -32.1 115.72 -32.1 115.74 -32.09
+</code></pre></div>
+<p>SWAN checks that <code>reflc² + trcoef² ≤ 1</code>. <a class="autorefs autorefs-internal" title="            OBSTACLE_FIG
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OBSTACLE_FIG"><code>OBSTACLE_FIG</code></a>, also accepted in the list, places the source of free infragravity energy radiated from the shoreline (Ardhuin et al., 2014).</p>
+<h2 id="vegetation-mud-sea-ice-and-turbulence">Vegetation, mud, sea ice and turbulence<a class="headerlink" href="#vegetation-mud-sea-ice-and-turbulence" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            VEGETATION
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.VEGETATION"><code>VEGETATION</code></a> adds dissipation by vegetation, Suzuki et al. (2011) (<code>iveg=1</code>) or Jacobsen et al. (2019) (<code>iveg=2</code>, a single layer only). Give the plant height, stem diameter, number of stems per m² and drag coefficient per vertical layer, as lists of the same length:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">VEGETATION</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">VEGETATION</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">diamtr</span><span class="o">=</span><span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">],</span> <span class="n">nstems</span><span class="o">=</span><span class="p">[</span><span class="mi">400</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="n">drag</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">])</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>VEGETATION iveg=1 height=0.5 diamtr=0.01 nstems=400 drag=1.0 height=1.0 diamtr=0.005 nstems=100 drag=0.8
+</code></pre></div>
+<p><a class="autorefs autorefs-internal" title="            MUD
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.MUD"><code>MUD</code></a> damps waves over a muddy bottom (Ng, 2000), with the layer thickness <code>layer</code>, density <code>rhom</code> and viscosity <code>viscm</code>. <a class="autorefs autorefs-internal" title="            TURBULENCE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.TURBULENCE"><code>TURBULENCE</code></a> adds dissipation by turbulent viscosity, by default derived from the depth and current (<code>CURRENT</code>, factor <code>tbcur</code>).</p>
+<p><code>SICE</code> adds dissipation by sea ice; the variants are the formulations of the SWAN manual:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Writes</th>
+<th>Formulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            SICE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE"><code>SICE</code></a></td>
+<td><code>SICE</code></td>
+<td>SWAN's default, R19</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            SICE_R19
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_R19"><code>SICE_R19</code></a></td>
+<td><code>SICE R19</code></td>
+<td>Rogers et al. (2019), polynomial in frequency, <code>c0</code> to <code>c6</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            SICE_D15
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_D15"><code>SICE_D15</code></a></td>
+<td><code>SICE D15</code></td>
+<td>Doble et al. (2015), <code>chf</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            SICE_M18
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_M18"><code>SICE_M18</code></a></td>
+<td><code>SICE M18</code></td>
+<td>Meylan et al. (2018), <code>chf</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            SICE_R21B
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SICE_R21B"><code>SICE_R21B</code></a></td>
+<td><code>SICE R21B</code></td>
+<td>Rogers et al. (2021), <code>chf</code>, <code>npf</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">MUD</span><span class="p">,</span> <span class="n">SICE_R21B</span><span class="p">,</span> <span class="n">TURBULENCE</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">MUD</span><span class="p">(</span><span class="n">layer</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">rhom</span><span class="o">=</span><span class="mf">1300.0</span><span class="p">,</span> <span class="n">viscm</span><span class="o">=</span><span class="mf">0.0076</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">TURBULENCE</span><span class="p">(</span><span class="n">ctb</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">tbcur</span><span class="o">=</span><span class="mf">0.004</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">SICE_R21B</span><span class="p">(</span><span class="n">aice</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">chf</span><span class="o">=</span><span class="mf">2.9</span><span class="p">,</span> <span class="n">npf</span><span class="o">=</span><span class="mf">4.5</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>MUD layer=2.0 rhom=1300.0 viscm=0.0076
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>TURBULENCE ctb=0.01 CURRENT tbcur=0.004
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SICE aice=0.8 R21B chf=2.9 npf=4.5
+</code></pre></div>
+<p>Mud layer thickness, plant density, ice concentration and ice thickness can vary in space: they are then read from input grids (<code>mudlay</code>, <code>nplants</code>, <code>aice</code>, <code>hice</code>), and the value in the command is ignored. Constant ice is given with the <code>ICE</code> command of the forcing group; see <a href="../input-grids/">Input grids and forcing</a>.</p>
+<h2 id="infragravity-waves-and-scattering">Infragravity waves and scattering<a class="headerlink" href="#infragravity-waves-and-scattering" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a class="autorefs autorefs-internal" title="            SURFBEAT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SURFBEAT"><code>SURFBEAT</code></a> switches on the infragravity energy module of Reniers and Zijlema (2022), which follows the transfer of sea-swell energy to bound infragravity waves. Options: the infragravity frequency bin <code>df</code>, the number of wave pairs <code>nmax</code>, the energy threshold <code>emin</code> and the frequency <code>spacing</code> (<code>"uniform"</code> or <code>"logarithmic"</code>).</li>
+<li><a class="autorefs autorefs-internal" title="            SCAT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.SCAT"><code>SCAT</code></a> adds the generation and propagation of cross-correlations between waves scattered by rapid variations of bathymetry and currents, the quasi-coherent (QC) approach of Smit and Janssen (2013), relevant for narrow-band swell over shallow topography. Giving both truncations <code>alpha</code> and <code>qmax</code> logs a warning, since SWAN uses the smaller.</li>
+<li><code>BRAGG</code>, <a class="autorefs autorefs-internal" title="            BRAGG_FT
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BRAGG_FT"><code>BRAGG_FT</code></a> and <a class="autorefs autorefs-internal" title="            BRAGG_FILE
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.BRAGG_FILE"><code>BRAGG_FILE</code></a> add Bragg scattering by small-scale bottom undulations (Ardhuin and Herbers, 2002), with the bottom spectrum computed by SWAN, by FFT or read from a file.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRAGG_FT</span><span class="p">,</span> <span class="n">SCAT</span><span class="p">,</span> <span class="n">SURFBEAT</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">SURFBEAT</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">nmax</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span> <span class="n">emin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="s2">"logarithmic"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">SCAT</span><span class="p">(</span><span class="n">iqcm</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rfac</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">BRAGG_FT</span><span class="p">(</span><span class="n">nreg</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cutoff</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>SURFBEAT df=0.01 nmax=50000 emin=0.05 LOGARITHMIC
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>SCAT iqcm=1 GRID rfac=1.0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BRAGG nreg=10 cutoff=5.0 FT
+</code></pre></div>
+<h2 id="limiter-limiter">Limiter: LIMITER<a class="headerlink" href="#limiter-limiter" title="Permanent link">&para;</a></h2>
+<p>SWAN limits the change of action density per iteration (the action limiter, set in <a href="../numerics/">Numerics</a>). <a class="autorefs autorefs-internal" title="            LIMITER
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.LIMITER"><code>LIMITER</code></a> switches the quadruplets off for good where the Ursell number exceeds <code>ursell</code> (SWAN default 10), and stops applying the action limiter to decreasing action density once the fraction of breaking waves exceeds <code>qb</code> (default 1).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">LIMITER</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">LIMITER</span><span class="p">(</span><span class="n">ursell</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">qb</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>LIMITER ursell=10.0 qb=1.0
+</code></pre></div>
+<h2 id="switching-processes-off-off">Switching processes off: OFF<a class="headerlink" href="#switching-processes-off-off" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            OFF
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OFF"><code>OFF</code></a> switches off a process SWAN includes by default. The <code>deactivate</code> field takes an <a class="autorefs autorefs-internal" title="            OFFS
+
+
+  
+      pydantic-model
+  " href="../../reference/physics/#rompy_swan.components.physics.OFFS"><code>OFFS</code></a> list, written as one <code>OFF</code> command each, after the other physics commands:</p>
+<table>
+<thead>
+<tr>
+<th><code>physics</code></th>
+<th>Switches off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windgrowth</code></td>
+<td>wind input (in <code>GEN1</code>, <code>GEN2</code>, <code>GEN3</code>)</td>
+</tr>
+<tr>
+<td><code>quadrupl</code></td>
+<td>quadruplets (needed without wind)</td>
+</tr>
+<tr>
+<td><code>wcapping</code></td>
+<td>whitecapping</td>
+</tr>
+<tr>
+<td><code>breaking</code></td>
+<td>depth-induced breaking</td>
+</tr>
+<tr>
+<td><code>refrac</code></td>
+<td>refraction (propagation in direction space)</td>
+</tr>
+<tr>
+<td><code>fshift</code></td>
+<td>frequency shifting</td>
+</tr>
+<tr>
+<td><code>bndchk</code></td>
+<td>the check of the wave height imposed at the boundary</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">offs</span> <span class="o">=</span> <span class="n">OFFS</span><span class="p">(</span><span class="n">offs</span><span class="o">=</span><span class="p">[</span><span class="n">OFF</span><span class="p">(</span><span class="n">physics</span><span class="o">=</span><span class="s2">"quadrupl"</span><span class="p">),</span> <span class="n">OFF</span><span class="p">(</span><span class="n">physics</span><span class="o">=</span><span class="s2">"bndchk"</span><span class="p">)])</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">PHYSICS</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="n">GEN3</span><span class="p">(),</span> <span class="n">deactivate</span><span class="o">=</span><span class="n">offs</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 WESTHUYSEN DRAG WU
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>OFF QUADRUPL
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>OFF BNDCHK
+</code></pre></div>
+<p>Switching off refraction or frequency shifting is meant for tests.</p>
+<h2 id="in-yaml">In YAML<a class="headerlink" href="#in-yaml" title="Permanent link">&para;</a></h2>
+<p>In a YAML configuration the physics go under the <code>physics</code> key, and each variant is chosen by its <code>model_type</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">physics</span> <span class="o">=</span> <span class="n">PHYSICS</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="sd">        gen:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sd">          model_type: gen3</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">          source_terms:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="sd">            model_type: komen</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="sd">            agrow: true</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="sd">        breaking:</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="sd">          model_type: bkd</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="sd">          alpha: 1.0</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="sd">          gamma0: 0.54</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd">        friction:</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="sd">          model_type: madsen</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="sd">          kn: 0.05</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="sd">        triad:</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="sd">          model_type: dcta</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="sd">        deactivate:</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="sd">          offs:</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="sd">            - physics: quadrupl</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="sd">        """</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="p">)</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p">)</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">physics</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GEN3 KOMEN DRAG WU AGROW
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BREAKING BKD alpha=1.0 gamma0=0.54
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>FRICTION MADSEN kn=0.05
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>TRIAD DCTA COLL
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>OFF QUADRUPL
+</code></pre></div>
+<p>To compare physics settings, derive variants of one configuration with <code>model_copy(update={"physics": ...})</code> and give each its own run id; the <a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/physics_sensitivity/">physics sensitivity</a> example runs WESTHUYSEN, KOMEN and ST6 this way.</p>
+<div class="admonition example">
+<p class="admonition-title">See it in the notebooks</p>
+<ul>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/05_model_settings/">5. Choosing model settings</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/physics/">Physics</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/numerics/">Numerics</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/physics_sensitivity/">Physics sensitivity</a> (example)</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../modes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stationary and nonstationary runs">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Stationary and nonstationary runs
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../numerics/" class="md-footer__link md-footer__link--next" aria-label="Next: Numerics">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Numerics
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3017 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Configure and run the SWAN spectral wave model from Python and YAML">
+      
+      
+      
+        <link rel="canonical" href="https://rom-py.github.io/rompy-swan/user-guide/boundaries/">
+      
+      
+        <link rel="prev" href="../input-grids/">
+      
+      
+        <link rel="next" href="../modes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Boundary and initial conditions - rompy-swan</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/rompy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#boundary-and-initial-conditions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <nav class="rompy-sites" aria-label="rompy documentation sites">
+  <div class="rompy-sites__inner md-grid"><a class="rompy-sites__link" href="https://rom-py.github.io/rompy/">rompy</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-xbeach/">XBeach</a><a class="rompy-sites__link rompy-sites__link--active" href="https://rom-py.github.io/rompy-swan/" aria-current="true">SWAN</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-schism/">SCHISM</a><a class="rompy-sites__link" href="https://rom-py.github.io/rompy-notebooks/">Notebooks</a>
+  </div>
+</nav>
+  
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="rompy-swan" class="md-header__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            rompy-swan
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Boundary and initial conditions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/installation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tutorial/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="rompy-swan" class="md-nav__button md-logo" aria-label="rompy-swan" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    rompy-swan
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rom-py/rompy-swan" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rom-py/rompy-swan
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How rompy-swan works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computational-grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../input-grids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids and forcing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametric-boundaries-boundspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parametric boundaries: BOUNDSPEC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parametric boundaries: BOUNDSPEC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spectral-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Location
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-from-wave-model-spectra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundaries from wave model spectra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boundaries from wave model spectra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#every-open-side-boundnest1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every open side: Boundnest1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-side-boundspecside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One side: BoundspecSide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-sides-or-a-line-boundspecsegmentxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several sides or a line: BoundspecSegmentXY
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-nonstationary-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The nonstationary requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-from-other-models-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundaries from other models' files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-conditions-initial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial conditions: INITIAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-it-in-the-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See it in the notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stationary and nonstationary runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nesting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running SWAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hotstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hotstart and chained runs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/grid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and boundary interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/startup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Startup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computational grid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/inpgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input grids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/boundary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boundary and initial conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lockup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lockup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/subcomponents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subcomponents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/rom-py/rompy-swan/blob/main/HISTORY.rst" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-a-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a boundary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parametric-boundaries-boundspec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parametric boundaries: BOUNDSPEC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parametric boundaries: BOUNDSPEC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spectral-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral shape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Location
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-from-wave-model-spectra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundaries from wave model spectra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Boundaries from wave model spectra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#every-open-side-boundnest1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every open side: Boundnest1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-side-boundspecside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One side: BoundspecSide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-sides-or-a-line-boundspecsegmentxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several sides or a line: BoundspecSegmentXY
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-nonstationary-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The nonstationary requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-yaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In YAML
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-from-other-models-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Boundaries from other models' files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-conditions-initial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial conditions: INITIAL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-it-in-the-notebooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See it in the notebooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="boundary-and-initial-conditions">Boundary and initial conditions<a class="headerlink" href="#boundary-and-initial-conditions" title="Permanent link">&para;</a></h1>
+<p>SWAN only knows the waves that enter through the boundaries of its computational grid. On a boundary without wave information it assumes that no waves come in, and the missing energy shows as a shadow spreading into the domain from the corners. rompy-swan writes the SWAN boundary commands (<code>BOUNDSPEC</code>, <code>BOUNDNEST1</code>, <code>BOUNDNEST2</code>, <code>BOUNDNEST3</code>) as components, and builds boundaries from the spectra of a larger wave model with a <a class="autorefs autorefs-internal" title="            BoundaryInterface
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.interface.BoundaryInterface"><code>BoundaryInterface</code></a>, which writes the boundary files into the workspace. Either goes in <a class="autorefs autorefs-internal" title="            boundary
+
+
+  
+      pydantic-field
+  " href="../../reference/config/#rompy_swan.config.SwanConfig.boundary"><code>SwanConfig.boundary</code></a>. The initial wave field, <code>INITIAL</code>, goes in <a class="autorefs autorefs-internal" title="            initial
+
+
+  
+      pydantic-field
+  " href="../../reference/config/#rompy_swan.config.SwanConfig.initial"><code>SwanConfig.initial</code></a>. This page helps you choose a boundary and shows what each one writes.</p>
+<p></p>
+<h2 id="choosing-a-boundary">Choosing a boundary<a class="headerlink" href="#choosing-a-boundary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Data you have</th>
+<th>Use</th>
+<th>SWAN command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing, just a sea state to test, or uniform waves far offshore</td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDSPEC
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.BOUNDSPEC"><code>BOUNDSPEC</code></a> with <a class="autorefs autorefs-internal" title="            CONSTANTPAR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.CONSTANTPAR"><code>CONSTANTPAR</code></a></td>
+<td><code>BOUNDSPEC ... CONSTANT PAR</code></td>
+</tr>
+<tr>
+<td>Parameters that change along a side</td>
+<td><code>BOUNDSPEC</code> with <a class="autorefs autorefs-internal" title="            VARIABLEPAR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.VARIABLEPAR"><code>VARIABLEPAR</code></a></td>
+<td><code>BOUNDSPEC ... VARIABLE PAR</code></td>
+</tr>
+<tr>
+<td>A TPAR or spectral file you made yourself (buoy, other model)</td>
+<td><code>BOUNDSPEC</code> with <a class="autorefs autorefs-internal" title="            CONSTANTFILE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.CONSTANTFILE"><code>CONSTANTFILE</code></a> or <a class="autorefs autorefs-internal" title="            VARIABLEFILE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.VARIABLEFILE"><code>VARIABLEFILE</code></a></td>
+<td><code>BOUNDSPEC ... CONSTANT FILE</code></td>
+</tr>
+<tr>
+<td>Spectra from a wave model, on every open side</td>
+<td><a class="autorefs autorefs-internal" title="            Boundnest1
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.Boundnest1"><code>Boundnest1</code></a> in a <code>BoundaryInterface</code></td>
+<td><code>BOUNDNEST1 NEST</code></td>
+</tr>
+<tr>
+<td>Spectra from a wave model, on one side</td>
+<td><a class="autorefs autorefs-internal" title="            BoundspecSide
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.BoundspecSide"><code>BoundspecSide</code></a> in a <code>BoundaryInterface</code></td>
+<td><code>BOUNDSPEC SIDE ... CONSTANT FILE</code></td>
+</tr>
+<tr>
+<td>Spectra from a wave model, on some sides or along a line</td>
+<td><a class="autorefs autorefs-internal" title="            BoundspecSegmentXY
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.BoundspecSegmentXY"><code>BoundspecSegmentXY</code></a> in a <code>BoundaryInterface</code></td>
+<td><code>BOUNDSPEC SEGMENT XY ... CONSTANT FILE</code></td>
+</tr>
+<tr>
+<td>A parent SWAN run</td>
+<td><code>NESTOUT</code> in the parent, <a class="autorefs autorefs-internal" title="            BOUNDNEST1
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.BOUNDNEST1"><code>BOUNDNEST1</code></a> in the child (<a href="../nesting/">Nesting</a>)</td>
+<td><code>BOUNDNEST1 NEST</code></td>
+</tr>
+<tr>
+<td>WAM boundary files</td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDNEST2
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.BOUNDNEST2"><code>BOUNDNEST2</code></a></td>
+<td><code>BOUNDNEST2 WAMNEST</code></td>
+</tr>
+<tr>
+<td>WAVEWATCH III boundary files (<code>ww3_outp</code>)</td>
+<td><a class="autorefs autorefs-internal" title="            BOUNDNEST3
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.BOUNDNEST3"><code>BOUNDNEST3</code></a></td>
+<td><code>BOUNDNEST3 WW3</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>SwanConfig.boundary</code> takes one boundary. The components only write a command; any file they name must be in the workspace. The boundary interface reads the source data and writes the files itself, and needs <code>MODE NONSTATIONARY</code> because its files have times (see <a href="#the-nonstationary-requirement">below</a>).</p>
+<h2 id="parametric-boundaries-boundspec">Parametric boundaries: <code>BOUNDSPEC</code><a class="headerlink" href="#parametric-boundaries-boundspec" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            BOUNDSPEC
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.BOUNDSPEC"><code>BOUNDSPEC</code></a> has three parts: the spectral shape (<code>shapespec</code>), where the boundary is (<code>location</code>) and the wave parameters (<code>data</code>). It renders SWAN's <code>BOUND SHAPESPEC</code> command followed by <code>BOUNDSPEC</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOUNDSPEC</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONSTANTPAR</span><span class="p">,</span> <span class="n">SIDE</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">JONSWAP</span><span class="p">,</span> <span class="n">SHAPESPEC</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">boundary</span> <span class="o">=</span> <span class="n">BOUNDSPEC</span><span class="p">(</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">shapespec</span><span class="o">=</span><span class="n">SHAPESPEC</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="n">JONSWAP</span><span class="p">(</span><span class="n">gamma</span><span class="o">=</span><span class="mf">3.3</span><span class="p">),</span> <span class="n">per_type</span><span class="o">=</span><span class="s2">"peak"</span><span class="p">,</span> <span class="n">dspr_type</span><span class="o">=</span><span class="s2">"degrees"</span><span class="p">),</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">location</span><span class="o">=</span><span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"west"</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"ccw"</span><span class="p">),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">data</span><span class="o">=</span><span class="n">CONSTANTPAR</span><span class="p">(</span><span class="n">hs</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">per</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">240.0</span><span class="p">,</span> <span class="n">dd</span><span class="o">=</span><span class="mf">20.0</span><span class="p">),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">boundary</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SIDE WEST CCW CONSTANT PAR hs=2.0 per=12.0 dir=240.0 dd=20.0
+</code></pre></div>
+<p><code>dir</code> follows the convention of <code>SET</code>: with <code>SET NAUTICAL</code> it is the direction the waves come from, clockwise from north.</p>
+<h3 id="spectral-shape">Spectral shape<a class="headerlink" href="#spectral-shape" title="Permanent link">&para;</a></h3>
+<p><a class="autorefs autorefs-internal" title="            SHAPESPEC
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.SHAPESPEC"><code>SHAPESPEC</code></a> sets how SWAN builds a spectrum from the parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Options</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape</code></td>
+<td><a class="autorefs autorefs-internal" title="            JONSWAP
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.JONSWAP"><code>JONSWAP</code></a><code>(gamma)</code> (default, <code>gamma=3.3</code>), <a class="autorefs autorefs-internal" title="            PM
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.PM"><code>PM</code></a>, <a class="autorefs autorefs-internal" title="            GAUSS
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.GAUSS"><code>GAUSS</code></a><code>(sigfr)</code>, <a class="autorefs autorefs-internal" title="            TMA
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.TMA"><code>TMA</code></a><code>(gamma, d)</code>, <a class="autorefs autorefs-internal" title="            BIN
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.spectrum.BIN"><code>BIN</code></a></td>
+<td>The frequency shape: JONSWAP, Pierson-Moskowitz (fully developed sea), Gaussian of width <code>sigfr</code> in Hz (narrow swell), JONSWAP in finite depth <code>d</code>, or all energy in one frequency bin</td>
+</tr>
+<tr>
+<td><code>per_type</code></td>
+<td><code>peak</code> (default), <code>mean</code></td>
+<td>Whether <code>per</code> is the peak period or the mean period (<code>Tm01</code>)</td>
+</tr>
+<tr>
+<td><code>dspr_type</code></td>
+<td><code>power</code> (default), <code>degrees</code></td>
+<td>Whether <code>dd</code> is the power <code>m</code> of cos<sup>m</sup>, or the directional standard deviation in degrees</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">BIN</span><span class="p">,</span> <span class="n">GAUSS</span><span class="p">,</span> <span class="n">PM</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="p">[</span><span class="n">PM</span><span class="p">(),</span> <span class="n">GAUSS</span><span class="p">(</span><span class="n">sigfr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">),</span> <span class="n">BIN</span><span class="p">()]:</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">SHAPESPEC</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="n">shape</span><span class="p">,</span> <span class="n">per_type</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span> <span class="n">dspr_type</span><span class="o">=</span><span class="s2">"power"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC PM MEAN DSPR POWER
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUND SHAPESPEC GAUSS sigfr=0.01 MEAN DSPR POWER
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BOUND SHAPESPEC BIN MEAN DSPR POWER
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Spreading units</p>
+<p><code>SHAPESPEC</code> defaults to <code>dspr_type="power"</code>, as SWAN does, so <code>dd=20</code> means cos<sup>20</sup>, a narrow spread, not 20°. Set <code>dspr_type="degrees"</code> to give the spreading in degrees. The boundary interface classes default to degrees.</p>
+</div>
+<h3 id="location">Location<a class="headerlink" href="#location" title="Permanent link">&para;</a></h3>
+<p><code>location</code> is a whole side or a segment:</p>
+<ul>
+<li><a class="autorefs autorefs-internal" title="            SIDE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.SIDE"><code>SIDE</code></a> is one side of a regular grid (<code>north</code>, <code>south</code>, <code>east</code>, <code>west</code>, or a corner such as <code>sw</code>). <code>direction</code> (<code>ccw</code> or <code>clockwise</code>) sets which way distances along the side are counted, which matters for <code>VARIABLEPAR</code> and <code>VARIABLEFILE</code>. Counter-clockwise, the western side runs from north to south.</li>
+<li><a class="autorefs autorefs-internal" title="            SEGMENT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.SEGMENT"><code>SEGMENT</code></a> is a line through points given in problem coordinates (<a class="autorefs autorefs-internal" title="            XY
+
+
+  
+      pydantic-model
+  " href="../../reference/base/#rompy_swan.subcomponents.base.XY"><code>XY</code></a>) or grid indices (<a class="autorefs autorefs-internal" title="            IJ
+
+
+  
+      pydantic-model
+  " href="../../reference/base/#rompy_swan.subcomponents.base.IJ"><code>IJ</code></a>). The points need not be grid points.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">XY</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEGMENT</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">swell</span> <span class="o">=</span> <span class="n">CONSTANTPAR</span><span class="p">(</span><span class="n">hs</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">per</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">240.0</span><span class="p">,</span> <span class="n">dd</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">jonswap</span> <span class="o">=</span> <span class="n">SHAPESPEC</span><span class="p">(</span><span class="n">dspr_type</span><span class="o">=</span><span class="s2">"degrees"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">segment</span> <span class="o">=</span> <span class="n">SEGMENT</span><span class="p">(</span><span class="n">points</span><span class="o">=</span><span class="n">XY</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="mf">110.0</span><span class="p">,</span> <span class="mf">110.0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">36.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">33.0</span><span class="p">]))</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">BOUNDSPEC</span><span class="p">(</span><span class="n">shapespec</span><span class="o">=</span><span class="n">jonswap</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">segment</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">swell</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SEGMENT XY  &amp;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    110.00000000 -36.00000000 &amp;
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    110.00000000 -33.00000000 &amp;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    CONSTANT PAR hs=2.0 per=12.0 dir=240.0 dd=20.0
+</code></pre></div>
+<p>In a <code>SEGMENT IJ</code>, <code>-1</code> stands for the last index along that axis. SWAN stops reading the segment at a negative index, so <code>SwanConfig</code> replaces <code>-1</code> with <code>mxc</code> or <code>myc</code> of the computational grid. Here the segment runs along the northern, western and southern sides of the 13 × 15 point demo grid:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.cgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">REGULAR</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwanConfig</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwanGrid</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">IJ</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.spectrum</span><span class="w"> </span><span class="kn">import</span> <span class="n">SPECTRUM</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">grid</span> <span class="o">=</span> <span class="n">SwanGrid</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mf">110.0</span><span class="p">,</span> <span class="n">y0</span><span class="o">=-</span><span class="mf">36.0</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">nx</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">ny</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">cgrid</span> <span class="o">=</span> <span class="n">REGULAR</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">component</span><span class="p">,</span> <span class="n">spectrum</span><span class="o">=</span><span class="n">SPECTRUM</span><span class="p">(</span><span class="n">mdc</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">flow</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span> <span class="n">fhigh</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">config</span> <span class="o">=</span> <span class="n">SwanConfig</span><span class="p">(</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">boundary</span><span class="o">=</span><span class="n">BOUNDSPEC</span><span class="p">(</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="n">shapespec</span><span class="o">=</span><span class="n">jonswap</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        <span class="n">location</span><span class="o">=</span><span class="n">SEGMENT</span><span class="p">(</span><span class="n">points</span><span class="o">=</span><span class="n">IJ</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">j</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])),</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="n">data</span><span class="o">=</span><span class="n">swell</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="p">),</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">)</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">boundary</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SEGMENT IJ  &amp;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    i=12 j=14 &amp;
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    i=0 j=14 &amp;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    i=0 j=0 &amp;
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    i=12 j=0 &amp;
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    CONSTANT PAR hs=2.0 per=12.0 dir=240.0 dd=20.0
+</code></pre></div>
+<h3 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>data</code></th>
+<th>SWAN</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            CONSTANTPAR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.CONSTANTPAR"><code>CONSTANTPAR</code></a></td>
+<td><code>CONSTANT PAR</code></td>
+<td>The same <code>hs</code>, <code>per</code>, <code>dir</code>, <code>dd</code> along the boundary</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            VARIABLEPAR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.VARIABLEPAR"><code>VARIABLEPAR</code></a></td>
+<td><code>VARIABLE PAR</code></td>
+<td>Values at distances <code>len</code> along the side or segment; SWAN interpolates between them</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            CONSTANTFILE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.CONSTANTFILE"><code>CONSTANTFILE</code></a></td>
+<td><code>CONSTANT FILE</code></td>
+<td>One file for the whole boundary: a TPAR file, or a SWAN 1D or 2D spectral file (<code>seq</code> picks the location in a multi-point file)</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            VARIABLEFILE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.VARIABLEFILE"><code>VARIABLEFILE</code></a></td>
+<td><code>VARIABLE FILE</code></td>
+<td>Files at distances <code>len</code> along the side or segment</td>
+</tr>
+</tbody>
+</table>
+<p><code>len</code> is a distance in metres, or degrees with spherical coordinates, from the first point of the side or segment in its counting direction. Here the waves grow northwards along the western side, which is 7° long and counted from south to north (<code>clockwise</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">VARIABLEPAR</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">variable</span> <span class="o">=</span> <span class="n">VARIABLEPAR</span><span class="p">(</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">hs</span><span class="o">=</span><span class="p">[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">],</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">per</span><span class="o">=</span><span class="p">[</span><span class="mf">11.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">],</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nb">dir</span><span class="o">=</span><span class="p">[</span><span class="mf">235.0</span><span class="p">,</span> <span class="mf">240.0</span><span class="p">,</span> <span class="mf">245.0</span><span class="p">],</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">dd</span><span class="o">=</span><span class="p">[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">],</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="nb">len</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">],</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">side</span> <span class="o">=</span> <span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"west"</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"clockwise"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">BOUNDSPEC</span><span class="p">(</span><span class="n">shapespec</span><span class="o">=</span><span class="n">jonswap</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">side</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">variable</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SIDE WEST CLOCKWISE VARIABLE PAR &amp; &amp;
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        len=0.0 hs=1.5 per=11.0 dir=235.0 dd=20.0 &amp; &amp;
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>        len=3.5 hs=2.0 per=12.0 dir=240.0 dd=20.0 &amp; &amp;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        len=7.0 hs=2.5 per=12.0 dir=245.0 dd=20.0
+</code></pre></div>
+<p>The doubled <code>&amp; &amp;</code> at the line ends is how rompy-swan currently writes these continuation lines; SWAN 41.51 reads them correctly.</p>
+<p>A TPAR file is a time series of <code>hs</code>, <code>per</code>, <code>dir</code> and <code>dd</code> at one location, for example from a buoy. <a class="autorefs autorefs-internal" title="            write_tpar" href="../../reference/interfaces/#rompy_swan.boundary.write_tpar"><code>write_tpar</code></a> writes one from a pandas DataFrame indexed by time, with the columns in that order:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_tpar</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONSTANTFILE</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">times</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2023-01-01"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"6h"</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">buoy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">{</span><span class="s2">"hs"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"tp"</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span> <span class="s2">"dir"</span><span class="p">:</span> <span class="mf">240.0</span><span class="p">,</span> <span class="s2">"dspr"</span><span class="p">:</span> <span class="mf">20.0</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">times</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">write_tpar</span><span class="p">(</span><span class="n">buoy</span><span class="p">,</span> <span class="n">destdir</span> <span class="o">/</span> <span class="s2">"buoy.tpar"</span><span class="p">)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">((</span><span class="n">destdir</span> <span class="o">/</span> <span class="s2">"buoy.tpar"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">tpar</span> <span class="o">=</span> <span class="n">BOUNDSPEC</span><span class="p">(</span><span class="n">shapespec</span><span class="o">=</span><span class="n">jonswap</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"west"</span><span class="p">),</span> <span class="n">data</span><span class="o">=</span><span class="n">CONSTANTFILE</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="s2">"buoy.tpar"</span><span class="p">,</span> <span class="n">seq</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">tpar</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>TPAR
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>20230101.000000 2.00 12.00 240.00 20.00
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>20230101.060000 2.33 12.00 240.00 20.00
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>20230101.120000 2.67 12.00 240.00 20.00
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>20230101.180000 3.00 12.00 240.00 20.00
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>BOUNDSPEC SIDE WEST CCW CONSTANT FILE fname='buoy.tpar' seq=1
+</code></pre></div>
+<p>A TPAR file has times, so it needs <code>MODE NONSTATIONARY</code>. File names are limited to 36 characters, and rompy-swan does not copy the file: put it in the workspace before running SWAN.</p>
+<h2 id="boundaries-from-wave-model-spectra">Boundaries from wave model spectra<a class="headerlink" href="#boundaries-from-wave-model-spectra" title="Permanent link">&para;</a></h2>
+<p>The boundary interface builds boundaries from 2D spectra at output sites of a larger wave model, such as WAVEWATCH III. Its <code>kind</code> is one of three classes, which share the selection options of rompy's <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/boundary/#rompy.core.boundary.BoundaryWaveStation"><code>BoundaryWaveStation</code></a>:</p>
+<ul>
+<li><code>source</code>: a source returning a <a href="https://wavespectra.readthedocs.io/">wavespectra</a> dataset, such as <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/source/#rompy.core.source.SourceWavespectra"><code>SourceWavespectra</code></a> with a wavespectra reader;</li>
+<li><code>sel_method</code>: <code>idw</code> (default) interpolates between the sites within <code>sel_method_kwargs["tolerance"]</code>, weighting by inverse distance; <code>nearest</code> takes the closest site within the tolerance;</li>
+<li><code>spacing</code>: the distance between boundary points, in the units of the grid coordinates; <code>"parent"</code> uses the spacing of the source sites, and by default every grid point on the boundary is used;</li>
+<li><code>crop_data</code> and <code>buffer</code>: crop the source to the run period and to the grid with a buffer (2° by default) before selecting.</li>
+</ul>
+<p>The examples use <code>aus-20230101.nc</code>, 6-hourly spectra at 412 sites around Australia, and a 12-hour run period:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.core.source</span><span class="w"> </span><span class="kn">import</span> <span class="n">SourceWavespectra</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.core.time</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">period</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2023-01-01T00:00"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"2023-01-01T12:00"</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="s2">"6h"</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">source</span> <span class="o">=</span> <span class="n">SourceWavespectra</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="s2">"tests/data/aus-20230101.nc"</span><span class="p">,</span> <span class="n">reader</span><span class="o">=</span><span class="s2">"read_wavespectra"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">selection</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sel_method"</span><span class="p">:</span> <span class="s2">"nearest"</span><span class="p">,</span> <span class="s2">"sel_method_kwargs"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"tolerance"</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">}}</span>
+</code></pre></div>
+<p>The sites in this file are up to 3° apart, so the tolerance is large; with a real model output use a tolerance of one or two site spacings.</p>
+<h3 id="every-open-side-boundnest1">Every open side: <code>Boundnest1</code><a class="headerlink" href="#every-open-side-boundnest1" title="Permanent link">&para;</a></h3>
+<p><a class="autorefs autorefs-internal" title="            Boundnest1
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.Boundnest1"><code>Boundnest1</code></a> selects spectra at points around the whole grid, writes them to one SWAN spectral file named after its <code>id</code> and returns the <code>BOUNDNEST1</code> command. <code>rectangle</code> is <code>closed</code> (default) or <code>open</code>. Its <code>get</code> method is what the boundary interface calls when the workspace is generated:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundnest1</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">nest</span> <span class="o">=</span> <span class="n">Boundnest1</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"aus"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">**</span><span class="n">selection</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">filename</span><span class="p">,</span> <span class="n">cmd</span> <span class="o">=</span> <span class="n">nest</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">destdir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">filename</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">12</span><span class="p">]))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUNDNEST1 NEST 'aus.bnd' CLOSED 
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>SWAN   1                                Swan standard spectral file
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>$   Created by wavespectra
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>$   
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>TIME                                    time-dependent data
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>     1                                  time coding option
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>LONLAT                                  locations in spherical coordinates
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    26                                  number of locations
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>  110.000000  -36.000000
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>  111.000000  -36.000000
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>  112.000000  -36.000000
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>  113.000000  -36.000000
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>  114.000000  -36.000000
+</code></pre></div>
+<p>The file lists the boundary points counter-clockwise from the south-western corner, then the frequencies, directions and spectra at each time. It can be read back with <code>wavespectra.read_swan</code> to check the boundary against its source before running SWAN.</p>
+<h3 id="one-side-boundspecside">One side: <code>BoundspecSide</code><a class="headerlink" href="#one-side-boundspecside" title="Permanent link">&para;</a></h3>
+<p><a class="autorefs autorefs-internal" title="            BoundspecSide
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.BoundspecSide"><code>BoundspecSide</code></a> takes the spectrum at the middle of one side and writes a <code>BOUNDSPEC SIDE</code> command with a file. <code>file_type="tpar"</code> (default) writes the integrated parameters (significant wave height, peak or mean period, peak direction and spreading in degrees); <code>"spec2d"</code> writes the full spectrum:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundspecSide</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">west</span> <span class="o">=</span> <span class="n">BoundspecSide</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"west"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">location</span><span class="o">=</span><span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"west"</span><span class="p">),</span> <span class="o">**</span><span class="n">selection</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">filename</span><span class="p">,</span> <span class="n">cmd</span> <span class="o">=</span> <span class="n">west</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">destdir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">filename</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">filename</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SIDE WEST CCW CONSTANT FILE fname='west_tpar_west_000.bnd' seq=1 
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>west_tpar_west_000.bnd
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>TPAR
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>20230101.000000 3.75 14.16 224.12 13.41
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>20230101.060000 3.70 14.09 224.55 12.84
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>20230101.120000 3.48 13.95 224.72 12.71
+</code></pre></div>
+<p>With TPAR files SWAN rebuilds the spectrum from the parameters with the shape of <code>shapespec</code> (JONSWAP by default; <code>per_type</code> picks <code>tp</code> or <code>tm01</code>). Use <code>spec2d</code> when the shape matters, for example with swell and wind sea from different directions.</p>
+<h3 id="several-sides-or-a-line-boundspecsegmentxy">Several sides or a line: <code>BoundspecSegmentXY</code><a class="headerlink" href="#several-sides-or-a-line-boundspecsegmentxy" title="Permanent link">&para;</a></h3>
+<p><a class="autorefs autorefs-internal" title="            BoundspecSegmentXY
+
+
+  
+      pydantic-model
+  " href="../../reference/interfaces/#rompy_swan.boundary.BoundspecSegmentXY"><code>BoundspecSegmentXY</code></a> splits the boundary into segments between consecutive points and writes one boundary per segment, from the average of the spectra at its two ends. The points come from one side (<a class="autorefs autorefs-internal" title="            SIDE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.SIDE"><code>SIDE</code></a>), several contiguous sides (<a class="autorefs autorefs-internal" title="            SIDES
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.SIDES"><code>SIDES</code></a>) or coordinates (<a class="autorefs autorefs-internal" title="            XY
+
+
+  
+      pydantic-model
+  " href="../../reference/base/#rompy_swan.subcomponents.base.XY"><code>XY</code></a>). Here the southern and western sides, clockwise, every 2°, leaving the eastern side (the coast) without a boundary:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundspecSegmentXY</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">SIDES</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">segments</span> <span class="o">=</span> <span class="n">BoundspecSegmentXY</span><span class="p">(</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nb">id</span><span class="o">=</span><span class="s2">"sw"</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">location</span><span class="o">=</span><span class="n">SIDES</span><span class="p">(</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">sides</span><span class="o">=</span><span class="p">[</span><span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"south"</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"clockwise"</span><span class="p">),</span> <span class="n">SIDE</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="s2">"west"</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"clockwise"</span><span class="p">)]</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="p">),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">spacing</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="o">**</span><span class="n">selection</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">)</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">filenames</span><span class="p">,</span> <span class="n">cmd</span> <span class="o">=</span> <span class="n">segments</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">destdir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span><span class="p">)</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUND SHAPESPEC JONSWAP gamma=3.3 PEAK DSPR DEGREES
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDSPEC SEGMENT XY 116.00000000 -36.00000000 114.00000000 -36.00000000 CONSTANT FILE fname='sw_tpar_000.bnd' seq=1
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BOUNDSPEC SEGMENT XY 114.00000000 -36.00000000 112.00000000 -36.00000000 CONSTANT FILE fname='sw_tpar_001.bnd' seq=1
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>BOUNDSPEC SEGMENT XY 112.00000000 -36.00000000 110.00000000 -36.00000000 CONSTANT FILE fname='sw_tpar_002.bnd' seq=1
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>BOUNDSPEC SEGMENT XY 110.00000000 -36.00000000 110.00000000 -34.00000000 CONSTANT FILE fname='sw_tpar_003.bnd' seq=1
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>BOUNDSPEC SEGMENT XY 110.00000000 -34.00000000 110.00000000 -32.00000000 CONSTANT FILE fname='sw_tpar_004.bnd' seq=1
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>BOUNDSPEC SEGMENT XY 110.00000000 -32.00000000 110.00000000 -30.00000000 CONSTANT FILE fname='sw_tpar_005.bnd' seq=1
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>BOUNDSPEC SEGMENT XY 110.00000000 -30.00000000 110.00000000 -29.00000000 CONSTANT FILE fname='sw_tpar_006.bnd' seq=1
+</code></pre></div>
+<p>The sides in <code>SIDES</code> must follow each other in the direction given.</p>
+<h3 id="files-written">Files written<a class="headerlink" href="#files-written" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Files</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Boundnest1</code></td>
+<td><code>{id}.bnd</code>: SWAN 2D spectra at all boundary points</td>
+<td><code>BOUNDNEST1 NEST '{id}.bnd' CLOSED</code></td>
+</tr>
+<tr>
+<td><code>BoundspecSide</code></td>
+<td><code>{id}_{file_type}_{side}_000.bnd</code>: TPAR or 2D spectra</td>
+<td><code>BOUND SHAPESPEC</code> and one <code>BOUNDSPEC SIDE</code></td>
+</tr>
+<tr>
+<td><code>BoundspecSegmentXY</code></td>
+<td><code>{id}_{file_type}_000.bnd</code>, <code>_001</code>, ...: one per segment</td>
+<td><code>BOUND SHAPESPEC</code> and one <code>BOUNDSPEC SEGMENT XY</code> per segment</td>
+</tr>
+</tbody>
+</table>
+<p>When a boundary point is beyond the tolerance of every site, or outside the source, rompy-swan stops with an error instead of writing incomplete files:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">Boundnest1</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"short"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">sel_method</span><span class="o">=</span><span class="s2">"idw"</span><span class="p">,</span> <span class="n">sel_method_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"tolerance"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="n">destdir</span><span class="p">,</span> <span class="n">grid</span><span class="o">=</span><span class="n">grid</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">period</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Missing spectra at 50 boundary point(s) for short.bnd. The boundary points are probably outside the spectra dataset or beyond the selection tolerance: check `sel_method_kwargs` and the extent of the source, or use sel_method='nearest'.
+</code></pre></div>
+<p>Points on land still need a spectrum in the file, although SWAN ignores them.</p>
+<p>Some options of <code>BoundspecSide</code> and <code>BoundspecSegmentXY</code> are not implemented: <code>variable=True</code> (spectra varying along a side) and <code>dspr_type="power"</code> in the TPAR files raise <code>NotImplementedError</code>, and their sides are taken from a regular grid without rotation.</p>
+<h3 id="the-nonstationary-requirement">The nonstationary requirement<a class="headerlink" href="#the-nonstationary-requirement" title="Permanent link">&para;</a></h3>
+<p>The interface's files have times, so the model needs <code>MODE NONSTATIONARY</code> and a computation at given times. In stationary mode, SWAN's default, <code>SwanConfig</code> rejects it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryInterface</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">SwanConfig</span><span class="p">(</span><span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span> <span class="n">boundary</span><span class="o">=</span><span class="n">BoundaryInterface</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">nest</span><span class="p">))</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">except</span> <span class="n">ValidationError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">err</span><span class="o">.</span><span class="n">errors</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"msg"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Value error, SWAN does not accept time information, used by the boundary interface, in stationary mode (MODE STATIONARY is the default). Set startup.mode=MODE(kind='nonstationary') for computations at given times (COMPUTE_STAT or COMPUTE_NONSTAT) and time-varying inputs.
+</code></pre></div>
+<p>With <code>MODE NONSTATIONARY</code>, the interface writes its files into the workspace when <a class="autorefs autorefs-external" href="https://rom-py.github.io/rompy/reference/model/#rompy.model.ModelRun"><code>ModelRun</code></a> generates it, cropped to the run period:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy.model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelRun</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOCKUP</span><span class="p">,</span> <span class="n">STARTUP</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.lockup</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPUTE_NONSTAT</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.startup</span><span class="w"> </span><span class="kn">import</span> <span class="n">MODE</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">config</span> <span class="o">=</span> <span class="n">SwanConfig</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">startup</span><span class="o">=</span><span class="n">STARTUP</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">MODE</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"nonstationary"</span><span class="p">)),</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">cgrid</span><span class="o">=</span><span class="n">cgrid</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">boundary</span><span class="o">=</span><span class="n">BoundaryInterface</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">Boundnest1</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"aus"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">spacing</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">**</span><span class="n">selection</span><span class="p">)),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">lockup</span><span class="o">=</span><span class="n">LOCKUP</span><span class="p">(</span><span class="n">compute</span><span class="o">=</span><span class="n">COMPUTE_NONSTAT</span><span class="p">()),</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">workspace</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">ModelRun</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="s2">"spectra"</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">period</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="n">destdir</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)())</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">workspace</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="n">workspace</span> <span class="o">/</span> <span class="s2">"INPUT"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"MODE"</span><span class="p">,</span> <span class="s2">"BOUND"</span><span class="p">,</span> <span class="s2">"COMPUTE"</span><span class="p">))))</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>['INPUT', 'aus.bnd']
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>MODE NONSTATIONARY TWODIMENSIONAL
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BOUNDNEST1 NEST 'aus.bnd' CLOSED
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>COMPUTE NONSTATIONARY tbegc=20230101.000000 deltc=21600.0 SEC tendc=20230101.120000
+</code></pre></div>
+<p>To compute a single stationary wave field from these spectra, use <code>COMPUTE_STAT</code> in nonstationary mode (<a href="../modes/#a-stationary-computation-at-a-given-time">Stationary and nonstationary runs</a>).</p>
+<h3 id="in-yaml">In YAML<a class="headerlink" href="#in-yaml" title="Permanent link">&para;</a></h3>
+<p>The interface and its source are given by their <code>model_type</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">boundary_yaml</span> <span class="o">=</span> <span class="s2">"""</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="s2">model_type: boundary_interface</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="s2">kind:</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="s2">  model_type: boundnest1</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="s2">  id: aus</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="s2">  source:</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="s2">    model_type: wavespectra</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="s2">    uri: tests/data/aus-20230101.nc</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="s2">    reader: read_wavespectra</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="s2">  sel_method: nearest</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="s2">  sel_method_kwargs:</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="s2">    tolerance: 3.0</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="s2">  spacing: 1.0</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="s2">"""</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">boundary</span> <span class="o">=</span> <span class="n">BoundaryInterface</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="n">boundary_yaml</span><span class="p">))</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">boundary</span><span class="o">.</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">boundary</span><span class="o">.</span><span class="n">kind</span><span class="o">.</span><span class="n">spacing</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Boundnest1 1.0
+</code></pre></div>
+<h2 id="boundaries-from-other-models-files">Boundaries from other models' files<a class="headerlink" href="#boundaries-from-other-models-files" title="Permanent link">&para;</a></h2>
+<p><code>BOUNDNEST1</code>, <code>BOUNDNEST2</code> and <code>BOUNDNEST3</code> read boundary spectra written by a SWAN parent run (<code>NESTOUT</code>), WAM and WAVEWATCH III. SWAN interpolates them to its own frequencies, directions and boundary points. The components only name the file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOUNDNEST1</span><span class="p">,</span> <span class="n">BOUNDNEST2</span><span class="p">,</span> <span class="n">BOUNDNEST3</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">BOUNDNEST1</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="s2">"child.bnd"</span><span class="p">,</span> <span class="n">rectangle</span><span class="o">=</span><span class="s2">"closed"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">BOUNDNEST2</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="s2">"wamfiles.txt"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"free"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">BOUNDNEST3</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="s2">"ww3_boundary.out"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"unformatted"</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BOUNDNEST1 NEST fname='child.bnd' CLOSED
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>BOUNDNEST2 WAMNEST fname='wamfiles.txt' FREE lwdate=12
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>BOUNDNEST3 WW3 fname='ww3_boundary.out' UNFORMATTED CLOSED
+</code></pre></div>
+<p>For <code>BOUNDNEST2</code>, <code>fname</code> is a file listing the WAM files in time order. For <code>BOUNDNEST3</code>, the WAVEWATCH III files are written by <code>ww3_outp</code> at points along the SWAN boundary. None of them works in 1D mode. <a href="../nesting/">Nesting</a> covers SWAN-in-SWAN nesting.</p>
+<h2 id="initial-conditions-initial">Initial conditions: <code>INITIAL</code><a class="headerlink" href="#initial-conditions-initial" title="Permanent link">&para;</a></h2>
+<p><a class="autorefs autorefs-internal" title="            INITIAL
+
+
+  
+      pydantic-model
+  " href="../../reference/boundary/#rompy_swan.components.boundary.INITIAL"><code>INITIAL</code></a> sets the wave field at the start of a nonstationary computation, replacing SWAN's default initialisation. In stationary mode SWAN only accepts <code>INITIAL HOTSTART</code>, as a first guess.</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>SWAN</th>
+<th>Initial wave field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            DEFAULT
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.DEFAULT"><code>DEFAULT</code></a></td>
+<td><code>INITIAL DEFAULT</code></td>
+<td>From the local wind, with a deep-water growth curve</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            ZERO
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.ZERO"><code>ZERO</code></a></td>
+<td><code>INITIAL ZERO</code></td>
+<td>No waves; with wind only, waves grow only through the <code>AGROW</code> term of <code>GEN3</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            PAR
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.PAR"><code>PAR</code></a></td>
+<td><code>INITIAL PAR</code></td>
+<td>A spectrum from <code>hs</code>, <code>per</code>, <code>dir</code>, <code>dd</code>, with the shape of <code>BOUND SHAPESPEC</code></td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="            HOTSINGLE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.HOTSINGLE"><code>HOTSINGLE</code></a>, <a class="autorefs autorefs-internal" title="            HOTMULTIPLE
+
+
+  
+      pydantic-model
+  " href="../../reference/subcomponents/#rompy_swan.subcomponents.boundary.HOTMULTIPLE"><code>HOTMULTIPLE</code></a></td>
+<td><code>INITIAL HOTSTART SINGLE/MULTIPLE</code></td>
+<td>Read from a hotfile of a previous run (<a href="../hotstart/">Hotstart and chained runs</a>)</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.components.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">INITIAL</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rompy_swan.subcomponents.boundary</span><span class="w"> </span><span class="kn">import</span> <span class="n">HOTSINGLE</span><span class="p">,</span> <span class="n">PAR</span><span class="p">,</span> <span class="n">ZERO</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ZERO</span><span class="p">(),</span> <span class="n">PAR</span><span class="p">(</span><span class="n">hs</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">per</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="mf">240.0</span><span class="p">,</span> <span class="n">dd</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span> <span class="n">HOTSINGLE</span><span class="p">(</span><span class="n">fname</span><span class="o">=</span><span class="s2">"hotstart.swn"</span><span class="p">)]:</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">INITIAL</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>INITIAL ZERO
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>INITIAL PAR hs=1.0 per=8.0 dir=240.0 dd=30.0
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>INITIAL HOTSTART SINGLE fname='hotstart.swn' FREE
+</code></pre></div>
+<p>An alternative to <code>INITIAL</code> for a nonstationary run is <code>COMPUTE_NONSTAT(initstat=True)</code>, which first makes a stationary computation at the start time (<a href="../modes/">Stationary and nonstationary runs</a>).</p>
+<h2 id="see-it-in-the-notebooks">See it in the notebooks<a class="headerlink" href="#see-it-in-the-notebooks" title="Permanent link">&para;</a></h2>
+<div class="admonition example">
+<p class="admonition-title">See it in the notebooks</p>
+<ul>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/03_input_grids/">3. Input grids: bathymetry and wind</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/tutorial/04_wave_boundaries/">4. Wave boundaries</a> (tutorial)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/boundaries_from_spectra/">Boundaries from spectra</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/input_grids/">Input grids</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/boundaries_parametric/">Parametric boundaries</a> (example)</li>
+<li><a href="https://rom-py.github.io/rompy-notebooks/notebooks/swan/examples/nesting/">Nesting</a> (example)</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../input-grids/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Input grids and forcing">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Input grids and forcing
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../modes/" class="md-footer__link md-footer__link--next" aria-label="Next: Stationary and nonstationary runs">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Stationary and nonstationary runs
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>
