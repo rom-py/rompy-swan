@@ -10,10 +10,11 @@ from pathlib import Path
 from typing import Annotated, Literal, Optional, Union
 
 from pydantic import Field, SerializeAsAny, model_validator
-
 from rompy.core.config import BaseConfig
+from rompy.core.responses import Artifact, ArtifactType
 from rompy.formatting import get_formatted_header_footer
 from rompy.logging import get_logger
+
 from rompy_swan.components import boundary, cgrid, numerics
 from rompy_swan.components.group import (
     FORCING,
@@ -32,6 +33,7 @@ from rompy_swan.interface import (
     OutputInterface,
 )
 from rompy_swan.legacy import ForcingData, Outputs, SwanPhysics, SwanSpectrum
+from rompy_swan.subcomponents.boundary import HOTSINGLE
 
 logger = get_logger(__name__)
 
@@ -235,6 +237,60 @@ class SwanConfig(BaseConfig):
             )
         return self
 
+    def expected_artifacts(self) -> list[Artifact]:
+        """Declare configured writes, excluding location/input filenames.
+
+        Hotfile timestamps use the same expansion as the rendered COMPUTE
+        commands. Paths describe serial SWAN outputs; MPI hotfile partitions
+        are additionally discovered by :meth:`validate_outputs`.
+        """
+        from rompy_swan.components.output import TEST, BaseWrite
+
+        artifacts = {}
+
+        def add(fname, artifact_type=None):
+            path = Path(fname).as_posix()
+            if artifact_type is None:
+                artifact_type = {
+                    ".nc": ArtifactType.NETCDF,
+                    ".mat": ArtifactType.OTHER,
+                }.get(Path(path).suffix.lower(), ArtifactType.TEXT)
+            artifacts[path] = Artifact(path=path, artifact_type=artifact_type)
+
+        def writes(component):
+            if isinstance(component, BaseWrite):
+                add(component.fname)
+            elif isinstance(component, TEST):
+                for name in ("fname_par", "fname_s1d", "fname_s2d"):
+                    if getattr(component, name) is not None:
+                        add(getattr(component, name), ArtifactType.TEXT)
+            elif isinstance(component, (list, tuple)):
+                for child in component:
+                    writes(child)
+            elif hasattr(type(component), "model_fields"):
+                for name in type(component).model_fields:
+                    writes(getattr(component, name))
+
+        if self.output is not None:
+            for name in ("block", "table", "specout", "nests", "test"):
+                writes(getattr(self.output, name))
+        if self.lockup is not None:
+            compute = self.lockup.compute
+            if compute.hotfile is not None:
+                if isinstance(compute, COMPUTE):
+                    add(compute.hotfile.fname, ArtifactType.RESTART)
+                else:
+                    times = compute.times()
+                    for index in compute.hotids:
+                        add(compute._hotfile(times[index]).fname, ArtifactType.RESTART)
+        return list(artifacts.values())
+
+    def validate_outputs(self, output_dir: Path | str) -> list[Artifact]:
+        """Discover real files and warn for absent configured outputs."""
+        from rompy_swan.artifacts import discover_artifacts
+
+        return discover_artifacts(output_dir, self.expected_artifacts())
+
     @model_validator(mode="after")
     def no_nor_if_spherical(self) -> "SwanConfig":
         """Ensure SET nor is not prescribed when using spherical coordinates."""
@@ -344,6 +400,7 @@ class SwanConfig(BaseConfig):
         """
         # Import specific types if needed
         from rompy.logging import LoggingConfig
+
         from rompy_swan.grid import SwanGrid
 
         # Get ASCII mode setting from LoggingConfig
@@ -782,6 +839,8 @@ class SwanConfig(BaseConfig):
             ret["startup"] = self.startup.render()
         if self.initial:
             logger.debug("Rendering initial configuration")
+            if isinstance(self.initial.kind, HOTSINGLE):
+                self.initial.kind.stage_source(staging_dir, self, period)
             ret["initial"] = self.initial.render()
         if self.physics:
             logger.debug("Rendering physics configuration")
