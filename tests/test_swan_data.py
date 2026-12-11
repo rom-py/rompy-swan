@@ -38,6 +38,12 @@ def test_inpgrid_fills_missing_values_and_formats_readinp(
     assert "EXC -99.0" in inpgrid
     assert readinp == expected_readinp
 
+    custom_inpgrid, _ = dset.swan.to_inpgrid(
+        outfile, var=var, z1="u10", z2=z2, fill_value=0.0
+    )
+    assert "-99.00" not in outfile.read_text()
+    assert custom_inpgrid == inpgrid
+
 
 def test_inpgrid_writes_rows_along_latitude(tmp_path, dset):
     """Rows are written along y even when the dataset has (time, lon, lat) order."""

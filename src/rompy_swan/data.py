@@ -52,6 +52,13 @@ class SwanDataGrid(DataGrid):
         ),
         default=1.0,
     )
+    fill_value: float = Field(
+        default=FILL_VALUE,
+        description=(
+            "Value written for missing data (NaN). Only the default is treated as "
+            "missing by SWAN; e.g. 0.0 for current or water level. Not used for bottom."
+        ),
+    )
 
     @model_validator(mode="after")
     def ensure_z1_in_data_vars(self) -> "SwanDataGrid":
@@ -147,6 +154,7 @@ class SwanDataGrid(DataGrid):
                 fac=self.fac,
                 rot=0.0,
                 var=self.var.name,
+                fill_value=self.fill_value,
             )
 
         # Log completion and processing time
@@ -428,6 +436,7 @@ class Swan_accessor(object):
         fac: float = 1.0,
         rot: float = 0.0,
         time: str = "time",
+        fill_value: float = FILL_VALUE,
     ):
         """This function writes to a SWAN inpgrid format file (i.e. WIND)
 
@@ -453,6 +462,9 @@ class Swan_accessor(object):
             Rotation angle, required if the grid has been previously rotated.
         time: str
             Name of the time variable in the dataset
+        fill_value: float
+            Value written for missing data (NaN). The exception value
+            stays FILL_VALUE * fac.
 
         Returns
         -------
@@ -468,7 +480,7 @@ class Swan_accessor(object):
                 f"{self._obj[time].size}. Check the data covers the run period."
             )
         variables = [z1] if z2 is None else [z1, z2]
-        ds = self._obj[variables].transpose(time, y, x).fillna(FILL_VALUE)
+        ds = self._obj[variables].transpose(time, y, x).fillna(fill_value)
 
         # Calculate time difference in hours
         time_diffs = np.diff(ds[time].values)

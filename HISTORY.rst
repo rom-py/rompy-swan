@@ -33,6 +33,13 @@ are continually evolving. Contributions and feedback are welcome!
 Releases
 ********
 
+Unreleased
+__________
+
+New Features
+------------
+* Add ``fill_value`` to ``SwanDataGrid`` to write missing data (NaN) in INPGRID inputs as a value instead of the exception value (default unchanged).
+
 0.12.0 (2026-12-02)
 ____________________
 
