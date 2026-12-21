@@ -4,6 +4,7 @@ SWAN Boundary Module
 This module provides boundary condition handling for the SWAN model within the ROMPY framework.
 """
 
+import shutil
 from abc import ABC
 from pathlib import Path
 from typing import Literal, Optional, Union
@@ -78,6 +79,10 @@ class Boundnest1(BoundaryWaveStation):
     model_type: Literal["boundnest1", "BOUNDNEST1"] = Field(
         default="boundnest1", description="Model type discriminator"
     )
+    interpolate: bool = Field(
+        default=True,
+        description="Interpolate the source spectra, if False copy the source file",
+    )
     rectangle: Literal["closed", "open"] = Field(
         default="closed",
         description=(
@@ -107,6 +112,12 @@ class Boundnest1(BoundaryWaveStation):
             Boundary command string to render in the SWAN INPUT file
 
         """
+        if not self.interpolate:
+            filename = Path(destdir) / f"{self.id}.bnd"
+            shutil.copyfile(self.source.uri, filename)
+            cmd = f"BOUNDNEST1 NEST '{filename.name}' {self.rectangle.upper()}"
+            return filename, cmd
+
         if self.crop_data and time is not None:
             self._filter_time(time)
         if self.crop_data and grid is not None:

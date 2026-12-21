@@ -33,6 +33,13 @@ are continually evolving. Contributions and feedback are welcome!
 Releases
 ********
 
+Unreleased
+__________
+
+New Features
+------------
+* ``Boundnest1.interpolate``: set it to ``False`` to copy the source SWAN spectra file unchanged to the nest boundary file, for example the nest output of a parent SWAN run, instead of interpolating the spectra at every point along the grid boundary and writing a new file. The default ``True`` keeps the current behaviour.
+
 0.12.0 (2026-12-02)
 ____________________
 

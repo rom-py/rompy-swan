@@ -193,6 +193,8 @@ print("\n".join(filename.read_text().splitlines()[:12]))
 
 The file lists the boundary points counter-clockwise from the south-western corner, then the frequencies, directions and spectra at each time. It can be read back with `wavespectra.read_swan` to check the boundary against its source before running SWAN.
 
+With `interpolate=False` the source must be a local SWAN spectral file, for example the nest output of a parent SWAN run. It is copied unchanged to `{id}.bnd`, and the selection and crop options are ignored.
+
 ### One side: `BoundspecSide`
 
 [`BoundspecSide`][rompy_swan.boundary.BoundspecSide] takes the spectrum at the middle of one side and writes a `BOUNDSPEC SIDE` command with a file. `file_type="tpar"` (default) writes the integrated parameters (significant wave height, peak or mean period, peak direction and spreading in degrees); `"spec2d"` writes the full spectrum:
