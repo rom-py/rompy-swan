@@ -88,6 +88,18 @@ def test_boundnest1_writes_complete_spectra(tmp_path, grid, time, source):
     assert cmd.startswith("BOUNDNEST1 NEST")
     assert "nan" not in filename.read_text().lower()
 
+    # Without interpolation the source SWAN file is copied unchanged
+    copy = Boundnest1(
+        id="wave",
+        source=SourceFile(uri=filename),
+        interpolate=False,
+    )
+    destdir = tmp_path / "copy"
+    destdir.mkdir()
+    copied, copy_cmd = copy.get(destdir=destdir, grid=grid, time=time)
+    assert copied.read_bytes() == filename.read_bytes()
+    assert copy_cmd == cmd
+
 
 def test_segments_have_no_repeated_points(source):
     from rompy_swan.subcomponents.boundary import SIDES
